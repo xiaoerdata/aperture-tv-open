@@ -6,7 +6,7 @@
   "androidInputExecuted": false,
   "realXiaomi": false,
   "sources": {
-    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaActivity.java": "edf3977620f329808672a2b7dbc4cb44d5e521d6301e9b66bbb2cc0a1d8814c3",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaActivity.java": "02dac5844e98b0c110fd5aaa4e671bdab249956257b11ddf25f5d26db2543415",
     "scripts/s130-source-return-test.py": "dd0acc123aa6fa669cb13aabca23b05136ddcf4d4bfa06447ea1853cddc2a767"
   }
 }

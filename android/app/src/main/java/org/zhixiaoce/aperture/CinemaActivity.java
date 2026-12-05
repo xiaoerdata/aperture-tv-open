@@ -53,7 +53,7 @@ public final class CinemaActivity extends Activity {
     private volatile int generation;private boolean destroyed,playingView,prepared;private String view="movies",health="尚未检查";
     private Runnable shelfRefresh;private Runnable back;private Runnable sourceReturn=this::home;private CinemaPlayer player;private PlaybackSession session;private TextView playerStatus;
     private List<CinemaCatalog.Episode> queue=new ArrayList<>();private int playingIndex;private boolean liveQueue;private Runnable playerBack;
-    private final ConfirmPress backPress=new ConfirmPress();private final ConfirmPress confirmPress=new ConfirmPress();private CinemaChoicePanel choicePanel;private Runnable playerConfirmAction;private boolean controlsConfirmHeld;private boolean fileAllowHttp;private int healthCursor;
+    private SystemBack systemBack;private final ConfirmPress backPress=new ConfirmPress();private final ConfirmPress confirmPress=new ConfirmPress();private CinemaChoicePanel choicePanel;private Runnable playerConfirmAction;private boolean controlsConfirmHeld;private boolean fileAllowHttp;private int healthCursor;
     private CinemaShelf shelf;private String shelfWarning="";private CinemaCatalog.Live currentLive;
     private List<org.json.JSONObject> queueRefs=new ArrayList<>();private String queueLine="";private boolean hasPlayed;
     private final Runnable checkpoint=new Runnable(){public void run(){if(!destroyed){saveProgress(false);main.postDelayed(this,15000);}}};
@@ -79,7 +79,7 @@ public final class CinemaActivity extends Activity {
         }
         if(live){
             LinkedHashSet<String> groups=new LinkedHashSet<>();for(CinemaCatalog.Channel c:sectionChannels)groups.add(c.group);
-            for(String group:groups){rows.add(new CinemaSectionView.Entry(group,group.equals(sectionRailMode),()->{sectionRailMode=group;refreshSectionRail();}));if(group.equals(sectionRailMode)||groups.size()==1)for(int i=0;i<sectionChannels.size();i++)if(group.equals(sectionChannels.get(i).group)){final int at=i;rows.add(new CinemaSectionView.Entry(sectionChannels.get(i).name,playingIndex==i,()->playChannels(sectionChannels,at,-1,this::finish),1));}}
+            for(String group:groups){rows.add(new CinemaSectionView.Entry(group,group.equals(sectionRailMode),()->{sectionRailMode=group;refreshSectionRail();}));if(group.equals(sectionRailMode)||groups.size()==1)for(int i=0;i<sectionChannels.size();i++)if(group.equals(sectionChannels.get(i).group)){final int at=i;rows.add(new CinemaSectionView.Entry(sectionChannels.get(i).name,playingIndex==i,()->playChannels(sectionChannels,at,-1,this::returnLive),1));}}
         }else{
             rows.add(new CinemaSectionView.Entry((categoriesExpanded?"▾ ":"▸ ")+"分类",false,()->{categoriesExpanded=!categoriesExpanded;refreshSectionRail();}));
             if(categoriesExpanded)for(CinemaCatalog.Category category:sectionCategories)rows.add(new CinemaSectionView.Entry(category.name,category.id.equals(sectionCategory)&&browseWord==null,()->{filterYear="";filterArea="";videos(sectionSite,category.id,category.name,1,null);},1));
@@ -111,12 +111,12 @@ public final class CinemaActivity extends Activity {
     }
     private void sectionLive(CinemaCatalog.Live source,int selected){
         sectionFullscreen=false;currentLive=source;sectionChannels=new ArrayList<>();sectionRailMode="programmes";
-        task("看电视",this::finish,()->http.live(source,config.allowHttp),channels->{sectionChannels=channels;liveAll=channels;if(channels.isEmpty()){status.setText("此来源暂无频道");refreshSectionRail();return;}playChannels(channels,Math.max(0,Math.min(selected,channels.size()-1)),-1,this::finish);});
+        task("看电视",this::finish,()->http.live(source,config.allowHttp),channels->{sectionChannels=channels;liveAll=channels;if(channels.isEmpty()){status.setText("此来源暂无频道");refreshSectionRail();return;}playChannels(channels,Math.max(0,Math.min(selected,channels.size()-1)),-1,this::returnLive);});
     }
     private interface Work<T>{T run() throws Exception;}
     private interface Done<T>{void run(T value) throws Exception;}
     @Override public void onCreate(Bundle state){
-        super.onCreate(state);getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);guideLoader=new CinemaEpgLoader();artwork=new CinemaArtwork(this);info=new CinemaInfo(this);vault=new CinemaVault(this);plugins=new CinemaPlugins(this);String asked=getIntent().getStringExtra("view");if("live".equals(asked)||"series".equals(asked)||"variety".equals(asked)||"library".equals(asked))view=asked;
+        super.onCreate(state);systemBack=SystemBack.attach(this,()->{backPress.cancel();onBackPressed();});getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);guideLoader=new CinemaEpgLoader();artwork=new CinemaArtwork(this);info=new CinemaInfo(this);vault=new CinemaVault(this);plugins=new CinemaPlugins(this);String asked=getIntent().getStringExtra("view");if("live".equals(asked)||"series".equals(asked)||"variety".equals(asked)||"library".equals(asked))view=asked;
         session=new PlaybackSession(new PlaybackAudioFocus((AudioManager)getSystemService(AUDIO_SERVICE),main),new PlaybackSession.Output(){public void start(){if(player!=null)player.start();}public void pause(){if(player!=null&&prepared)player.pause();}public void changed(PlaybackSession.State s){playState(s);}});
         display.bind(session::active);
         try{config=vault.read();}catch(Exception invalid){config=new CinemaCatalog.Config(false);health="保存的来源无法读取，请重新导入";}
@@ -332,8 +332,17 @@ public final class CinemaActivity extends Activity {
     private void channels(String name,String group,List<CinemaCatalog.Channel> all,GridCursor cursor){
         List<CinemaCatalog.Channel> selected=new ArrayList<>();for(CinemaCatalog.Channel c:all)if(c.group.equals(group))selected.add(c);
         List<Action> actions=new ArrayList<>();for(int i=0;i<selected.size();i++){final int at=i;CinemaCatalog.Channel c=selected.get(i);actions.add(new Action(c,currentLive==null?"":currentLive.url,()->{
-            if(c.urls.size()==1)playChannels(all,all.indexOf(c),0,()->{cursor.selected=Math.max(0,selected.indexOf(all.get(playingIndex)));channels(name,group,all,cursor);});else{String[] choices=new String[c.urls.size()];for(int j=0;j<choices.length;j++)choices[j]="线路 "+(j+1);new AlertDialog.Builder(this).setTitle(c.name).setItems(choices,(d,j)->playChannels(all,all.indexOf(c),j,()->{cursor.selected=Math.max(0,selected.indexOf(all.get(playingIndex)));channels(name,group,all,cursor);})).setNegativeButton("返回",null).show();}
+            if(c.urls.size()==1)playChannels(all,all.indexOf(c),0,this::returnLive);else{String[] choices=new String[c.urls.size()];for(int j=0;j<choices.length;j++)choices[j]="线路 "+(j+1);new AlertDialog.Builder(this).setTitle(c.name).setItems(choices,(d,j)->playChannels(all,all.indexOf(c),j,this::returnLive)).setNegativeButton("返回",null).show();}
         }));}grid(group,actions,cursor.selected/12,()->{boolean multiple=false;for(CinemaCatalog.Channel c:all)if(!c.group.equals(group)){multiple=true;break;}if(multiple)groups(name,all);else liveSources();},cursor);
+    }
+    private void returnLive(){
+        sectionFullscreen=false;
+        List<CinemaCatalog.Channel> all=new ArrayList<>(playingChannels.isEmpty()?sectionChannels:playingChannels);
+        if(all.isEmpty()){liveSources();return;}
+        CinemaCatalog.Channel selected=all.get(Math.max(0,Math.min(playingIndex,all.size()-1)));
+        sectionChannels=all;liveAll=all;sectionRailMode=selected.group;
+        int within=0;for(CinemaCatalog.Channel channel:all){if(channel==selected)break;if(channel.group.equals(selected.group))within++;}
+        channels(currentLive==null?"直播":currentLive.name,selected.group,all,new GridCursor(within));
     }
     private void playChannels(List<CinemaCatalog.Channel> channels,int at,int line,Runnable previous){try{playingChannels=new ArrayList<>(channels);CinemaCatalog.Channel chosen=channels.get(at);int selected=line<0?CinemaResume.liveLine(shelf.get(liveRef(currentLive,chosen)),chosen.urls.size()):line;if(selected>=chosen.urls.size())selected=0;List<CinemaCatalog.Episode> list=new ArrayList<>();List<org.json.JSONObject> refs=new ArrayList<>();for(int i=0;i<channels.size();i++){CinemaCatalog.Channel c=channels.get(i);list.add(new CinemaCatalog.Episode(c.name,c.urls.get(i==at?selected:0),c.request(i==at?selected:0)));refs.add(liveRef(currentLive,c));}play(list,at,true,previous,refs,"线路"+(selected+1));}catch(Exception invalid){status.setText("频道无法打开");}}
     private void sites(){
@@ -647,5 +656,5 @@ public final class CinemaActivity extends Activity {
     @Override protected void onResume(){super.onResume();display.resumed(true);if(vault!=null)try{shelf=vault.shelf();shelfWarning="";if(shelfRefresh!=null)shelfRefresh.run();}catch(Exception invalid){shelfWarning="观看记录无法读取，旧记录未覆盖";}}
     @Override protected void onPause(){backPress.cancel();playerControlsNavigation=false;if(timeline!=null)timeline.cancelEdit();if(browsePanel!=null&&browsePaging.loading()){browsePaging.cancel();http.cancel();browsePanel.state(false,browseHasMore(),false,sectionItems.size());}saveProgress(false);confirmPress.cancel();controlsConfirmHeld=false;playerConfirmAction=null;entryIntent.cancel();display.resumed(false);if(plugins!=null)plugins.cancelPending();super.onPause();}
     @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(!focus){backPress.cancel();playerControlsNavigation=false;if(timeline!=null)timeline.cancelEdit();if(livePanel!=null)livePanel.cancelPress();if(choicePanel!=null)choicePanel.cancelPress();confirmPress.cancel();controlsConfirmHeld=false;playerConfirmAction=null;entryIntent.cancel();}display.focused(focus);if(focus&&prepared&&entryIntent.take(display.active()))session.play();}
-    @Override protected void onDestroy(){backPress.cancel();closeSettings();destroyed=true;invalidate();main.removeCallbacksAndMessages(null);release();io.shutdownNow();if(artwork!=null)artwork.close();if(info!=null)info.close();if(guideLoader!=null)guideLoader.close();if(plugins!=null)plugins.clear();super.onDestroy();}
+    @Override protected void onDestroy(){if(systemBack!=null)systemBack.close();backPress.cancel();closeSettings();destroyed=true;invalidate();main.removeCallbacksAndMessages(null);release();io.shutdownNow();if(artwork!=null)artwork.close();if(info!=null)info.close();if(guideLoader!=null)guideLoader.close();if(plugins!=null)plugins.clear();super.onDestroy();}
 }

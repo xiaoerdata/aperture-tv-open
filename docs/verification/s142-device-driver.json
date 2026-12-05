@@ -1,0 +1,14 @@
+{
+  "compiled": true,
+  "run": false,
+  "targetPackage": "org.zhixiaoce.kaishi",
+  "instrumentation": "org.zhixiaoce.kaishi.backtest/org.zhixiaoce.aperture.SystemBackRunner",
+  "syntheticPlaybackState": true,
+  "decoderExecuted": false,
+  "shippedInProduct": false,
+  "sha256": "35aedf43768dd30c0448a3314c372af30457c469dd035a13c98523a69013641a",
+  "sources": {
+    "scripts/s142-build-device-test.py": "ad3b402e2de300b9d1b68580ba000a7d23d0295d6284bbd129fbcd30879b9a1b",
+    "tests/android/systemback52/SystemBackRunner.java": "45b16f4ee6d9ea54dd184faf8bf9655b5da728cf0f8720963729913031d2deac"
+  }
+}

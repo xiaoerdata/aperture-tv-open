@@ -10,7 +10,7 @@
   "jvmUiAndMediaDoubles": true,
   "realAndroidRemoteOrDecoder": false,
   "sources": {
-    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaActivity.java": "edf3977620f329808672a2b7dbc4cb44d5e521d6301e9b66bbb2cc0a1d8814c3",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaActivity.java": "02dac5844e98b0c110fd5aaa4e671bdab249956257b11ddf25f5d26db2543415",
     "android/app/src/main/java/org/zhixiaoce/aperture/NasActivity.java": "a7544343e99653edab55f7baed7e513f540d6619f892b1bd570afe18ba06834d",
     "android/app/src/main/java/org/zhixiaoce/aperture/PlayerTimeline.java": "8120ecf79cd051df54f9e573ed323983f6392f178d89a7ca07ea52eddeae361d",
     "android/app/src/main/java/org/zhixiaoce/aperture/PlaybackTimeline.java": "e6cf369fe4104fd4c876ab38e19ad170b7bc465b7708479c7168294ff07f504c",

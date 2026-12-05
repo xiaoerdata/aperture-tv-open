@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "outputs": [
+    "23 production Back/cached-details/offline/favorite/selection assertions passed with explicit JVM collaborators",
+    "38 system binding/API26-35/live-return assertions passed with explicit JVM dispatcher collaborators"
+  ],
+  "actualApi33BindingAndCinemaRouterExecuted": true,
+  "systemDispatchSeparateFromKeyDispatch": true,
+  "sourceLifecycleAndAllPrimaryLiveEntryAssertions": true,
+  "aospAndroid14SourceReviewed": true,
+  "explicitJvmDispatcherUiMediaDoubles": true,
+  "androidRuntimeExecuted": false,
+  "physicalTV": false,
+  "sources": {
+    "android/app/src/main/java/org/zhixiaoce/aperture/SystemBack.java": "8b3836ed326b9d55931c4eded19c71595382ef51f85d0d6d54fe1be5c31a6331",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaActivity.java": "02dac5844e98b0c110fd5aaa4e671bdab249956257b11ddf25f5d26db2543415",
+    "scripts/s140-back-test.py": "42e3478a004ad9e991194eba83ef1a6c996e26c3b2e3b8e1f4e91aeb5167362c",
+    "scripts/s138-player-keys-test.py": "271ca5e78624aa8a9e7962a88ee9826b3f83f4df4b752c5706e810b5a350eeab",
+    "tests/java/BackNavigationTest.java": "b15b159440b1db2811e5bb227c0862456a2621d6c841233fb890f01c14fbbc5c",
+    "tests/java/SystemBackTest.java": "0411e3e772319376e62cc3030f77a64e9575ae8e40b992e2531f52d465a0e091",
+    "scripts/s142-system-back-test.py": "b247cb0d062ebf9fb8516bcaa6973192fcc03f9333bee49e1e6e449477545a4f"
+  }
+}
