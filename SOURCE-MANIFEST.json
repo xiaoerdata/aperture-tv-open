@@ -47,8 +47,8 @@
         "links": 1
       }
     ],
-    "postReleaseReceiptFor": null,
-    "publicParent": "b4b8898da02487f7983be8eabb03f4ffa89dc689",
+    "postReleaseReceiptFor": "370dab341af2ed6527ccb2e88a7bd5b0aa1ba8b4",
+    "publicParent": "370dab341af2ed6527ccb2e88a7bd5b0aa1ba8b4",
     "candidateParent": "8e2dbb605b0ad3beb26e312fe4d9ed2dc722f291"
   },
   "files": [
@@ -5494,8 +5494,8 @@
     },
     {
       "path": "docs/process/JOURNAL.md",
-      "bytes": 330431,
-      "sha256": "d597ca2b8a17516e08a677de0794ed0da19ac26b991d5058f48ddf1b91f881a4"
+      "bytes": 332374,
+      "sha256": "0ee3544ff22a3d6678b3dd0d34c3d8fd3bf57fb26d795209b4ede5bc12f35260"
     },
     {
       "path": "docs/process/PROMPTS-001.md",
@@ -5846,6 +5846,11 @@
       "path": "docs/verification/public-alpha-v51.json",
       "bytes": 3496,
       "sha256": "b81337dca5408c29a7c57abc390c042317af2ca176e164d87dbd59b24c897018"
+    },
+    {
+      "path": "docs/verification/public-alpha-v52.json",
+      "bytes": 6084,
+      "sha256": "608d0bb87f09e2898aa9e4117ab31bcf280b51c488f22e8bc1b44470c30c9c31"
     },
     {
       "path": "docs/verification/public-source-v13-r2.json",
@@ -6321,6 +6326,11 @@
       "path": "docs/verification/s142-system-back.json",
       "bytes": 1406,
       "sha256": "b709f0701af559b018030c30bcb02cf0eb8c60575d64c7574591a21f3a4a143d"
+    },
+    {
+      "path": "docs/verification/s143-cleanup.json",
+      "bytes": 894,
+      "sha256": "ed2a5c1c603c26f330d07ca0b86a80b2136f64b4ae0ab8adf2877f7402cfe997"
     },
     {
       "path": "docs/verification/s143-release-candidate.json",
@@ -8524,8 +8534,8 @@
     },
     {
       "path": "media/DEVLOG-100.md",
-      "bytes": 876,
-      "sha256": "043a8c52461840ec25a8e5f551f6cfff40902fcfd6dec1736c84491a04c1a724"
+      "bytes": 2819,
+      "sha256": "d3618f6f07b567d1a3b84bcb31a5c31fc95ccaa588d2c83ac076e4d438bbf314"
     },
     {
       "path": "media/GLASS-ASSET-PROMPT.md",
@@ -11305,7 +11315,23 @@
     "prerelease": true,
     "fullCloudRegressionAccepted": false,
     "xiaomiAccepted": false,
-    "latestDocumentation": "docs/RELEASE-V52.md"
+    "latestDocumentation": "docs/RELEASE-V52.md",
+    "publishedAt": "2026-12-05T13:52:49Z",
+    "anonymousDownloadVerified": true,
+    "apks": [
+      {
+        "edition": "standard",
+        "apk": "kaishi-v52-standard-arm.apk",
+        "bytes": 57905755,
+        "sha256": "916a729ca8a33a07a34e00fcf9261986873cc0c763c7b050d113d90282464633"
+      },
+      {
+        "edition": "parents",
+        "apk": "kaishi-v52-parents-arm.apk",
+        "bytes": 57934427,
+        "sha256": "da2bfaf72b25a6d42ecd2e4a11730063f2fd8c22f02ca8c68a14a7a2d5d1961a"
+      }
+    ]
   },
   "upstreamUnresolvedValidation": {
     "candidate": {

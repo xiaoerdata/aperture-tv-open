@@ -1,0 +1,23 @@
+{
+  "applied": true,
+  "deletedGeneratedPaths": [
+    "android/app/build",
+    "artifacts/s143-release/source-overlay",
+    "artifacts/s143-release/delivery",
+    "artifacts/s143-release/anonymous-downloads",
+    "artifacts/s143-release/range-downloads",
+    "artifacts/current-release/kaishi-v51-standard-arm.apk",
+    "artifacts/v51-standard-candidate/kaishi-v51-standard-arm.apk",
+    "artifacts/current-release/kaishi-v51-parents-arm.apk",
+    "artifacts/v51-parents-candidate/kaishi-v51-parents-arm.apk"
+  ],
+  "estimatedFreedAllocatedBytes": 873836544,
+  "bothCurrentV52ApksVerified": true,
+  "previousV51RemoteAssetsVerified": true,
+  "allProductInputsUnchanged": 248,
+  "signingAndToolchainPreserved": true,
+  "symlinksNotFollowed": true,
+  "openFilesWithinTargets": false,
+  "mountsWithinTargets": false,
+  "scope": "this project only; previous global maintenance archive preserved"
+}
