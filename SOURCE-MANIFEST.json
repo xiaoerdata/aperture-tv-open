@@ -1,6 +1,6 @@
 {
   "format": "aperture-public-source/v1",
-  "version": "0.2.0-alpha.49",
+  "version": "0.2.0-alpha.50",
   "source": {
     "commit": "62f73bfcc7e73b514382637260ddddd78b17ce5e",
     "workingTreeDirty": true
@@ -47,8 +47,8 @@
         "links": 1
       }
     ],
-    "postReleaseReceiptFor": "370dab341af2ed6527ccb2e88a7bd5b0aa1ba8b4",
-    "publicParent": "370dab341af2ed6527ccb2e88a7bd5b0aa1ba8b4",
+    "postReleaseReceiptFor": null,
+    "publicParent": "bf397b48d02d430c7392cd067767dc5a56941efc",
     "candidateParent": "8e2dbb605b0ad3beb26e312fe4d9ed2dc722f291"
   },
   "files": [
@@ -90,7 +90,7 @@
     {
       "path": "INSTALL.md",
       "bytes": 5276,
-      "sha256": "465fc7b0e8641efdf4367e05f1f89c910fd1b50ef8589ccedefd34f5a62203c0"
+      "sha256": "4556d545ec334ced511274a03fd486e0213daebd18a0302856138bf367746de1"
     },
     {
       "path": "LICENSE",
@@ -99,8 +99,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5715,
-      "sha256": "0d269087a2094196151079cbd7a36d1bb50d691730302ae830044aab1b59a32a"
+      "bytes": 5716,
+      "sha256": "1c9ecb55867a9ee0acbbdaf01552482d8977e7c0128f43c0d3ee7220d3166594"
     },
     {
       "path": "SECURITY.md",
@@ -120,7 +120,7 @@
     {
       "path": "android/app/build.gradle",
       "bytes": 4209,
-      "sha256": "da88145a055d9b0aa3509aadecf5ec825763444d4852ed61bb27651052c45ba0"
+      "sha256": "62d6246b67732352f4e23ef2af776f530762f4a77d7ae328358ab7aab160e3b9"
     },
     {
       "path": "android/app/src/debug/AndroidManifest.xml",
@@ -334,8 +334,8 @@
     },
     {
       "path": "android/app/src/main/java/org/zhixiaoce/aperture/CinemaPlayer.java",
-      "bytes": 12691,
-      "sha256": "f14a809d394040a16fc63f411dbdada304b5873252c5f9f77ca7e3fc3bc10758"
+      "bytes": 12837,
+      "sha256": "1ab17e5e297215b429c946569caf4031f9655170d1b957aa76d9e43eafd2ab20"
     },
     {
       "path": "android/app/src/main/java/org/zhixiaoce/aperture/CinemaPluginAbi.java",
@@ -1424,8 +1424,8 @@
     },
     {
       "path": "docs/ANDROID14-BACK-S142.md",
-      "bytes": 5023,
-      "sha256": "54ec9c28f773b6efd420f51f65a432c8cafeb7defcfb521e03b035a657b8f37a"
+      "bytes": 5346,
+      "sha256": "ba19eeaa1ff360915a2817346d6bb6ed30cebc01cb36a87aff45da241020e057"
     },
     {
       "path": "docs/APK-SIZE.md",
@@ -1499,8 +1499,8 @@
     },
     {
       "path": "docs/DOWNLOADS.md",
-      "bytes": 4680,
-      "sha256": "4fafec601545a1299a4cf5d26ae23b3f5d93be5ebc518cf5f15bf0e30640c7f0"
+      "bytes": 4693,
+      "sha256": "c34cc7bd501c45667925f6491fff688ad5ac27e72b39148fc02c548f3fa6f253"
     },
     {
       "path": "docs/EMBEDDED-CINEMA.md",
@@ -1653,6 +1653,11 @@
       "sha256": "2cd45acbbad2d9934267531f73e8acf0ecddeeaf597a60b1296f5e4af810b026"
     },
     {
+      "path": "docs/PLAYER-RELEASE-S144.md",
+      "bytes": 5159,
+      "sha256": "aa74439a76e4ea4574402b9d832849ce7f9f69cfe728047bb6c1ca4a80a6ad43"
+    },
+    {
       "path": "docs/PLUGIN-ENGINE.md",
       "bytes": 12293,
       "sha256": "4fda172f01462b49bc3a21b0d1d23501be773eaa284f1765b4be3f435dd4365f"
@@ -1786,6 +1791,11 @@
       "path": "docs/RELEASE-V52.md",
       "bytes": 1685,
       "sha256": "5dc8e9f1c300f034862ab866ff1b4fad064e362f105ca9c52af642f82757c8aa"
+    },
+    {
+      "path": "docs/RELEASE-V53.md",
+      "bytes": 1699,
+      "sha256": "f79303dec058792d99d73a4b175a8d37be687c1312729958d663d5f2fcaef79b"
     },
     {
       "path": "docs/RESOURCE-CAPACITY-S121.md",
@@ -5494,18 +5504,18 @@
     },
     {
       "path": "docs/process/JOURNAL.md",
-      "bytes": 332374,
-      "sha256": "0ee3544ff22a3d6678b3dd0d34c3d8fd3bf57fb26d795209b4ede5bc12f35260"
+      "bytes": 334210,
+      "sha256": "0cb6d0ff01e25e26f855ce5cd82e4a813db8300f4b522031d11c3912701f1f4d"
     },
     {
       "path": "docs/process/PROMPTS-001.md",
-      "bytes": 47429,
-      "sha256": "33c0adde04c4b9fa60b5b0952a1c88fb02b0bd11c0e4f26373271dd9fc07e778"
+      "bytes": 47796,
+      "sha256": "1936ecf99fb3821fad1b7514be63dc44ddb053aea2ccc72063dc219d0c124c53"
     },
     {
       "path": "docs/process/README.md",
-      "bytes": 29164,
-      "sha256": "a29a6e8e04730f9eeebc063fad19e6d89fb88562e96ae25e5cc885f7a287bb55"
+      "bytes": 29433,
+      "sha256": "4e4fda95a5295b179d54200e2e04a636f5791d82125a96da9f73fa9c8b15dc08"
     },
     {
       "path": "docs/process/ROUND1-V37.md",
@@ -5544,8 +5554,8 @@
     },
     {
       "path": "docs/release/README-public.md",
-      "bytes": 5697,
-      "sha256": "98533f0b6f7510fe366ec83b36f3b40e4e312ca2dab3724d587775ef296e9e85"
+      "bytes": 5698,
+      "sha256": "fff28b97620d7058b329890780beaa735d55728662256482fbe08ea2140877d8"
     },
     {
       "path": "docs/schemas/message-feed-v1.schema.json",
@@ -6205,7 +6215,7 @@
     {
       "path": "docs/verification/s129-stream.json",
       "bytes": 1870,
-      "sha256": "7bd1a2ac6af3f1ff47247514ced7f10678ea663dca7a6128f99a0c7cce5484ac"
+      "sha256": "ab018ea865e0476c668be7a95186cf8b26b5d7c2cb911064cdbf5bf0d5c5e2c1"
     },
     {
       "path": "docs/verification/s130-source-return.json",
@@ -6336,6 +6346,26 @@
       "path": "docs/verification/s143-release-candidate.json",
       "bytes": 2243,
       "sha256": "e7b792bae16bd1d281aa2c4c5239ba9675d0fc17076002249b0358da73797691"
+    },
+    {
+      "path": "docs/verification/s144-device-driver.json",
+      "bytes": 702,
+      "sha256": "ebe2b7af731e2f70229f53005dfe194e35713ebee175f71bd3517c213c229023"
+    },
+    {
+      "path": "docs/verification/s144-native-compile.json",
+      "bytes": 19434,
+      "sha256": "e712063d60f76c87ca0aba24268e755f50b85db0ee937ab7b043d03db2391c88"
+    },
+    {
+      "path": "docs/verification/s144-player-release.json",
+      "bytes": 1640,
+      "sha256": "dd8b3a9c8b26630b328de94190f1348652e9ac3c8ede47579eb068ce6d0a8109"
+    },
+    {
+      "path": "docs/verification/s145-release-candidate.json",
+      "bytes": 2991,
+      "sha256": "725ef465ad2faed0aae2762f9ec763e7d25b930a0c46cb10975fa772238aa26e"
     },
     {
       "path": "docs/verification/s30-launcher-regression.json",
@@ -8538,6 +8568,11 @@
       "sha256": "d3618f6f07b567d1a3b84bcb31a5c31fc95ccaa588d2c83ac076e4d438bbf314"
     },
     {
+      "path": "media/DEVLOG-101.md",
+      "bytes": 938,
+      "sha256": "7be13b1a3eb6b2daf473d14922a991a03789afb5221b78aa173846d0356e7f39"
+    },
+    {
       "path": "media/GLASS-ASSET-PROMPT.md",
       "bytes": 1380,
       "sha256": "daeb021eb3ad316b9bd2aedcdd9dfe6d04e9dbeca4aff33187957a1e5d327b42"
@@ -8600,12 +8635,12 @@
     {
       "path": "package-lock.json",
       "bytes": 55465,
-      "sha256": "7ccb58f18edeef60bd2c6a3e2edfaf6a02844dbb409b96e03c85559bc8794425"
+      "sha256": "937e8abaa98f0614908a2749683677c585a2d276f79dd10dacbba87c74119f83"
     },
     {
       "path": "package.json",
       "bytes": 1767,
-      "sha256": "b679b3770fecb7d268fe019d6b29404893c31621159a7811c9dd14dbecdfe6e9"
+      "sha256": "f671a976fd91b811b51aced89e1abc571840673233abb2aba236142670e4a93a"
     },
     {
       "path": "public/assets/weekend.svg",
@@ -10033,6 +10068,36 @@
       "sha256": "6c089bc4268faea6181554e866f01280f1d99cd2b5599fad6ed3728dd52e632f"
     },
     {
+      "path": "scripts/s144-build-device-test.py",
+      "bytes": 4063,
+      "sha256": "183075d9d013382b81d8caedaa5bdecebf4868001688bbd35b6c2bc92ebb83f2"
+    },
+    {
+      "path": "scripts/s144-player-release-test.py",
+      "bytes": 4743,
+      "sha256": "0015c770ba6e596420b0bc817a8ca1e2b5e4a48d1ec2ff1d8d708e5bc6a18803"
+    },
+    {
+      "path": "scripts/s145-build-candidates.py",
+      "bytes": 6550,
+      "sha256": "18d26b575f73a5e36eb8e2498aac03cdb0b896df14361b97d3351435a982d9f2"
+    },
+    {
+      "path": "scripts/s145-prepare-source.py",
+      "bytes": 5510,
+      "sha256": "5049527397109c8b517a2d17a11b560db7c66a252db6b20153d595fcadc14381"
+    },
+    {
+      "path": "scripts/s145-release-gate.py",
+      "bytes": 5218,
+      "sha256": "a71b6a9c48143bcc639798e4600131cd31dfc1ca00289b7617d2a95d01fdc8a7"
+    },
+    {
+      "path": "scripts/s145-upload-source.py",
+      "bytes": 2012,
+      "sha256": "72882f00c720d69748f2d7f57fc27cdfa239841e5acb13146b80fcde80ab024c"
+    },
+    {
       "path": "scripts/s70-media-fixture.mjs",
       "bytes": 4962,
       "sha256": "0e67342768886e460f2b4c278b10368e16ae309f2161c1f8e9d63245de8eb331"
@@ -10648,6 +10713,11 @@
       "sha256": "77f63c57ca28ee53b520c5231cc47317e248ee8e4d86a7726d587ef0ef59a216"
     },
     {
+      "path": "tests/android/playerrelease53/PlayerReleaseRunner.java",
+      "bytes": 6112,
+      "sha256": "8cbbd54c57255ed98e5eb194fa6e464c1518b4ffe91d8a011dce6bd75fce2610"
+    },
+    {
       "path": "tests/android/recovery37/ControlledWebView.java",
       "bytes": 2877,
       "sha256": "45679513e99e9b5f5090558c7d7e3b3bcea596fbce7f2160cc714383d8c92e96"
@@ -10811,6 +10881,11 @@
       "path": "tests/fixtures/plugins/records.js",
       "bytes": 186,
       "sha256": "d5344c1aa6ea8b84cea15134fc1a67900e5bf65bc5c9aa9c259d1be3369c5e0b"
+    },
+    {
+      "path": "tests/fixtures/release-v52/release.java.txt",
+      "bytes": 292,
+      "sha256": "13856aa1cb47ab4fa9426a0c8b3bcde03f34ed638ab62c5e4f275d25f12493d4"
     },
     {
       "path": "tests/fixtures/weather-return-v41/AmbientActivity.java",
@@ -11093,6 +11168,11 @@
       "sha256": "ad554492c5d4bbf13e5042899e8db4790595d670908f398707b41ea4ed52dfbb"
     },
     {
+      "path": "tests/java/PlayerReleaseTest.java",
+      "bytes": 5977,
+      "sha256": "3f51e78aad46522e72ce92fb27d3631f625c089f54533d89e2ca812d95a81a4b"
+    },
+    {
       "path": "tests/java/PlayerSeekKeysTest.java",
       "bytes": 2258,
       "sha256": "e56c238b9e11ea7a0dff3f96c214ccacef19091b0b1144198d6b30fe8a6d4cb2"
@@ -11304,34 +11384,18 @@
     }
   ],
   "release": {
-    "tag": "v0.2.0-alpha.49",
-    "versionCode": 52,
+    "tag": "v0.2.0-alpha.50",
+    "versionCode": 53,
     "edition": "standard",
     "editions": [
       "standard",
       "parents"
     ],
-    "androidInputSha256": "1473c8804495af2013abda19830724546df2f947d4ea2a1fd09d323295c4b1f8",
+    "androidInputSha256": "0cb412dbfd40412fe798fe1dc673ac47cc3856108b7937111d93ddad76bff204",
     "prerelease": true,
     "fullCloudRegressionAccepted": false,
     "xiaomiAccepted": false,
-    "latestDocumentation": "docs/RELEASE-V52.md",
-    "publishedAt": "2026-12-05T13:52:49Z",
-    "anonymousDownloadVerified": true,
-    "apks": [
-      {
-        "edition": "standard",
-        "apk": "kaishi-v52-standard-arm.apk",
-        "bytes": 57905755,
-        "sha256": "916a729ca8a33a07a34e00fcf9261986873cc0c763c7b050d113d90282464633"
-      },
-      {
-        "edition": "parents",
-        "apk": "kaishi-v52-parents-arm.apk",
-        "bytes": 57934427,
-        "sha256": "da2bfaf72b25a6d42ecd2e4a11730063f2fd8c22f02ca8c68a14a7a2d5d1961a"
-      }
-    ]
+    "latestDocumentation": "docs/RELEASE-V53.md"
   },
   "upstreamUnresolvedValidation": {
     "candidate": {

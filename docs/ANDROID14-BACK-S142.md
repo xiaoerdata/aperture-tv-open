@@ -1,5 +1,7 @@
 # Android 14系统返回 · S142
 
+后续更正（2026-12-06）：V52用户logcat明确走KeyEvent返回，崩溃发生在播放器主线程强制清空TLS连接池。系统回调遗漏与本次崩溃分开，原合成播放驱动没有覆盖真实release。处理见[播放器释放修复](PLAYER-RELEASE-S144.md)，本文其余部分保留当时记录。
+
 V51真机反馈来自小米MiTV-MTSU0、Android14/API34，1080p输出、density320无覆盖；安装包SHA-256与V51公开标准包一致。用户报告点播播放约8秒且工具条隐藏时，一次BACK离开CinemaActivity，MainActivity显示“正在打开首页”。本机没有这组原始截图/Activity栈或可连接电视，只取得反馈文档；不能把用户报告写成本机实测。
 
 ## 已核实的遗漏

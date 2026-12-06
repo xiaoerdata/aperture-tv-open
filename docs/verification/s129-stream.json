@@ -16,7 +16,7 @@
     "android/app/src/main/java/org/zhixiaoce/aperture/CinemaStreamPolicy.java": "5b637e75919d63eb9ecd2a5cd19c960013c7e6af5e0027ca0317bd94ee3a6e2a",
     "android/app/src/main/java/org/zhixiaoce/aperture/CinemaStreamHttp.java": "8972f1ffad9a21cb97b651bbc4ec9727697c2bae9d17954b7def268baadf3950",
     "tests/java/CinemaStreamTest.java": "596dba9d92a17fba5cd26f25dd4b163dcf26e3cb2dd8be119b004bb42a5be65d",
-    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaPlayer.java": "f14a809d394040a16fc63f411dbdada304b5873252c5f9f77ca7e3fc3bc10758",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaPlayer.java": "1ab17e5e297215b429c946569caf4031f9655170d1b957aa76d9e43eafd2ab20",
     "android/app/src/main/java/org/zhixiaoce/aperture/CinemaStreamCache.java": "5cf731f8a1c07b67557b23b11bd35dc0392e83e0cb631beadbc1086081223524",
     "scripts/s129-stream-test.py": "5a4c0dcce0d2a0b1b93e2cb17c4daf7e0ad47b3fc0a49786c440a2ac035322cc"
   }

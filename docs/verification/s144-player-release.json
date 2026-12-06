@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "output": "18 production player-release/real-OkHttp-idle-pool/back-chain assertions passed; TLS BlockGuard and media engines are explicit collaborators",
+  "productionPlayerReleaseExtractedVerbatim": true,
+  "productionBackAndRestoreMethodsExtractedVerbatim": true,
+  "realOkHttp412AndLocalKeepAliveSockets": true,
+  "oldEvictAllReproducesGuardedMainThreadCloseFailure": true,
+  "idlePoolExpiresOnOkHttpWorker": true,
+  "socketCloseMainThreadGuardIsExplicitJvmDouble": true,
+  "mediaEnginesAndViewCompositionAreDoubles": true,
+  "androidStrictModeExecuted": false,
+  "conscryptExecuted": false,
+  "realXiaomi": false,
+  "sources": {
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaPlayer.java": "1ab17e5e297215b429c946569caf4031f9655170d1b957aa76d9e43eafd2ab20",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaActivity.java": "02dac5844e98b0c110fd5aaa4e671bdab249956257b11ddf25f5d26db2543415",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaStreamHttp.java": "8972f1ffad9a21cb97b651bbc4ec9727697c2bae9d17954b7def268baadf3950",
+    "tests/java/PlayerReleaseTest.java": "3f51e78aad46522e72ce92fb27d3631f625c089f54533d89e2ca812d95a81a4b",
+    "tests/fixtures/release-v52/release.java.txt": "13856aa1cb47ab4fa9426a0c8b3bcde03f34ed638ab62c5e4f275d25f12493d4",
+    "scripts/s140-back-test.py": "42e3478a004ad9e991194eba83ef1a6c996e26c3b2e3b8e1f4e91aeb5167362c",
+    "scripts/s138-player-keys-test.py": "271ca5e78624aa8a9e7962a88ee9826b3f83f4df4b752c5706e810b5a350eeab",
+    "scripts/s144-player-release-test.py": "0015c770ba6e596420b0bc817a8ca1e2b5e4a48d1ec2ff1d8d708e5bc6a18803"
+  }
+}

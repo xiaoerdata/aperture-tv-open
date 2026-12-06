@@ -1,0 +1,16 @@
+{
+  "compiled": true,
+  "run": false,
+  "targetPackage": "org.zhixiaoce.kaishi",
+  "instrumentation": "org.zhixiaoce.kaishi.releasetest/org.zhixiaoce.aperture.PlayerReleaseRunner",
+  "actualPlayerReleaseDriver": true,
+  "idleLocalTlsFixture": true,
+  "fixtureIdentityGeneratedOnlyForPrivateTestApk": true,
+  "decoderExecuted": false,
+  "shippedInProduct": false,
+  "sha256": "0be6491ba37645f01bb1392f494d780bf08d5458b856f3159706d068d01974d8",
+  "sources": {
+    "scripts/s144-build-device-test.py": "183075d9d013382b81d8caedaa5bdecebf4868001688bbd35b6c2bc92ebb83f2",
+    "tests/android/playerrelease53/PlayerReleaseRunner.java": "8cbbd54c57255ed98e5eb194fa6e464c1518b4ffe91d8a011dce6bd75fce2610"
+  }
+}

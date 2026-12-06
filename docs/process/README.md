@@ -224,3 +224,5 @@ S138—S139：P151点播/NAS播放默认左右快退快进，初始按钮焦点�
 S140—S141：P152播放返回恢复本次详情与原片单位置，统一返回按键及选集焦点。见[实现验证](../PLAYBACK-BACK-S140.md)、[V51说明](../RELEASE-V51.md)及[第99期底稿](../../media/DEVLOG-099.md)。真机与本地替身分开记录。
 
 S142—S143：P153的V51真机失败反馈、Android13+系统返回绑定和直播位置恢复。见[实现与复测](../ANDROID14-BACK-S142.md)、[V52](../RELEASE-V52.md)及[第100期](../../media/DEVLOG-100.md)。Android驱动仅编译，未执行真机验收。
+
+S144—S145：P154的V52主线程TLS关闭崩溃、真实OkHttp释放回归及Android本地TLS驱动。见[实现与复测](../PLAYER-RELEASE-S144.md)、[V53](../RELEASE-V53.md)及[第101期](../../media/DEVLOG-101.md)。Android驱动仅编译，未做真机验收。

@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "versionCode": 53,
+  "editions": [
+    "standard",
+    "parents"
+  ],
+  "androidInputSha256": "0cb412dbfd40412fe798fe1dc673ac47cc3856108b7937111d93ddad76bff204",
+  "androidInputFiles": 248,
+  "changedProductFiles": [
+    "android/app/build.gradle",
+    "android/app/src/main/java/org/zhixiaoce/aperture/CinemaPlayer.java"
+  ],
+  "unchangedV52ProductFiles": 246,
+  "nativePhotoAndWeatherPathsUnchanged": true,
+  "systemBackBindingInBothApks": true,
+  "compiledPlayerReleaseChecks": [
+    {
+      "edition": "standard",
+      "releaseBytecodeSha256": "43ba978e3b397dc159f68d07cb924185cfdd274ff93f0d09c36bb978b873a184",
+      "noSynchronousPoolEviction": true,
+      "bothMediaEnginesReleased": true
+    },
+    {
+      "edition": "parents",
+      "releaseBytecodeSha256": "43ba978e3b397dc159f68d07cb924185cfdd274ff93f0d09c36bb978b873a184",
+      "noSynchronousPoolEviction": true,
+      "bothMediaEnginesReleased": true
+    }
+  ],
+  "privateTlsFixtureNotInApks": true,
+  "checks": [
+    {
+      "path": "docs/verification/s144-player-release.json",
+      "sha256": "dd8b3a9c8b26630b328de94190f1348652e9ac3c8ede47579eb068ce6d0a8109"
+    },
+    {
+      "path": "docs/verification/s129-stream.json",
+      "sha256": "ab018ea865e0476c668be7a95186cf8b26b5d7c2cb911064cdbf5bf0d5c5e2c1"
+    },
+    {
+      "path": "docs/verification/s142-system-back.json",
+      "sha256": "b709f0701af559b018030c30bcb02cf0eb8c60575d64c7574591a21f3a4a143d"
+    },
+    {
+      "path": "docs/verification/s140-back-navigation.json",
+      "sha256": "ff450eee5126875fc837423be0a7e38a4b8c45691ca6edf1c13582a2aeec9cb2"
+    },
+    {
+      "path": "docs/verification/s125-episode-append.json",
+      "sha256": "0c004c06cbcde7026d6881a6201a803f72f40a467fe191ad4750be8fde3a3d9a"
+    },
+    {
+      "path": "docs/verification/s130-source-return.json",
+      "sha256": "25ab3074f7b1936042ba0e8c5e55dbbde6539a01c85c7673c4dac0a339c635d3"
+    },
+    {
+      "path": "docs/verification/s138-player-keys.json",
+      "sha256": "45a889f987cbb6e8e6d9ddd5765e3c6ec17f826de84e901e791388f71ad20e57"
+    },
+    {
+      "path": "docs/verification/s123-live-controls.json",
+      "sha256": "a3b458a30fc4c44dc9274eeba44faa24e348683c43faa79e1da99edc7b68be7f"
+    },
+    {
+      "path": "docs/verification/s144-native-compile.json",
+      "sha256": "e712063d60f76c87ca0aba24268e755f50b85db0ee937ab7b043d03db2391c88"
+    }
+  ],
+  "apks": [
+    {
+      "edition": "standard",
+      "apk": "kaishi-v53-standard-arm.apk",
+      "bytes": 57905755,
+      "sha256": "c3eafde7eeecf5a5f055b8e63e032d3eb8094ea8e6c772fc835584f860a6d1ad"
+    },
+    {
+      "edition": "parents",
+      "apk": "kaishi-v53-parents-arm.apk",
+      "bytes": 57934427,
+      "sha256": "11f0726e1132c107496956bcce2533390e0b893caa7d37419221e35cd953036b"
+    }
+  ],
+  "samePermissionsAndCorrespondingV52Certificates": true,
+  "homeAlbumActivityNotExported": true,
+  "hisenseAccepted": false,
+  "xiaomiAccepted": false,
+  "realAndroidRendererExecuted": false
+}

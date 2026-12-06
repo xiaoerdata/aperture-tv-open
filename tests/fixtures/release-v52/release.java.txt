@@ -1,0 +1,1 @@
+    void release(){if(released)return;released=true;playRequested=false;main.removeCallbacksAndMessages(null);if(exo!=null){ExoPlayer engine=exo;exo=null;engine.release();}if(nativePlayer!=null){nativePlayer.release();nativePlayer=null;}if(network!=null)network.connectionPool().evictAll();}
