@@ -49,7 +49,7 @@ TMDB凭证自行申请，项目不内置共享Key，也未对用户账号做真�
 - [TVmaze API](https://www.tvmaze.com/api)：结果和图片按CC BY-SA注明来源。详情保留归属链接，不把其数据改称项目原创。
 - [TMDB authentication](https://developer.themoviedb.org/docs/authentication-application)、[attribution](https://developer.themoviedb.org/docs/faq)：采用用户自己的Read Access Token；设置/网页署名区使用官方Logo及要求的声明。
 
-[生图参考、提示词与实际取舍](../design-assets/s56/README.md) · [浏览器任务流](verification/s56-cinema-browser.json)。截图为本地真实HTTP服务上的合成电影与资料，不是小米真机截图；原生API编译和JVM协议测试不能代替电视遥控实测。
+[生图参考、提示词与实际取舍](PUBLICATION-PRIVACY.md) · [浏览器任务流](PUBLICATION-PRIVACY.md)。截图为本地真实HTTP服务上的合成电影与资料，不是小米真机截图；原生API编译和JVM协议测试不能代替电视遥控实测。
 
 
 ## v23：相似影片

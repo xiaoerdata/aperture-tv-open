@@ -18,6 +18,6 @@
 
 实际parents release构建、生成父母版常量、ARM32/64 ABI、包名/版本/应用名称、Android8+下限、签名、全量打包页面资源以及测试类排除均核对。960×540高density、720p、1080p、4K浏览器检查四入口和方向键、综艺确定动作、天气返回、已装应用图标、爸妈版Logo；天气与应用均为合成测试状态。共享底层来自标准版同一冻结源，既有软件收据不能代替爸妈版真机、实际遥控、硬件NAS或真实解码。
 
-[浏览器收据](verification/s117-parents-browser.json) · [构建候选核对](verification/s117-parents-candidate.json) · [开发过程](process/JOURNAL.md)
+[浏览器收据](PUBLICATION-PRIVACY.md) · [构建候选核对](PUBLICATION-PRIVACY.md) · [开发过程](PUBLICATION-PRIVACY.md)
 
-![爸妈版首页：浏览器、合成天气与应用，非小米真机](images/s117-parents/home.png)
+[爸妈版首页：浏览器、合成天气与应用，非小米真机](PUBLICATION-PRIVACY.md)

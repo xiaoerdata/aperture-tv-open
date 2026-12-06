@@ -9,6 +9,6 @@
 - [标准版APK](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.50/kaishi-v53-standard-arm.apk) · [校验](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.50/SHA256SUMS)
 - [爸妈版APK](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.50/kaishi-v53-parents-arm.apk) · [校验](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.50/SHA256SUMS-parents)
 
-[原因、验证和真机复测](PLAYER-RELEASE-S144.md) · [开发记录](process/JOURNAL.md) · [过程底稿](../media/DEVLOG-101.md)
+[原因、验证和真机复测](PLAYER-RELEASE-S144.md) · [开发记录](PUBLICATION-PRIVACY.md) · [过程底稿](PUBLICATION-PRIVACY.md)
 
 新增本地真实OkHttp连接释放回归和Android本地TLS测试驱动。JVM使用明确的线程守卫、UI及媒体协作者；Android驱动只编译，未运行。没有连接这台用户电视，实际来源播放返回及老电视仍待验收，不能把本地通过写成真机通过。构建、签名、完整下载结果以发行页和测试清单为准。

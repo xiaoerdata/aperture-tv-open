@@ -36,4 +36,4 @@
 - `node scripts/check-native-compat.mjs`：两版API编译，不代表系统输入验收。
 - `scripts/run-s74-native.py`、`tests/android/RemoteRegressionRunner.java`：本轮自有模拟器、合成分类/频道/47集长标题与测试视频；注入系统按键和触摸，禁止用Activity直接分派代替此项结果。脚本启动并清理自有AVD；不接管已连接设备。先完成两版x86 debug定向构建并保留脚本指定的构建日志。
 
-最终结果见[本轮清单](verification/s74-summary.json)。小米遥控器、小爱/米家、来源解码和电视性能仍需维护者复测。报告其余应用墙、检索、EPG等建议不作为本次已完成项。
+最终结果见[本轮清单](PUBLICATION-PRIVACY.md)。小米遥控器、小爱/米家、来源解码和电视性能仍需维护者复测。报告其余应用墙、检索、EPG等建议不作为本次已完成项。

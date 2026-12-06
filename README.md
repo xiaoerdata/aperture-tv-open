@@ -13,9 +13,9 @@
 - 标准版：首屏看电视、看电视剧、看电影、看综艺、常用应用；向下依次进入应用、相册和留言。深色玻璃、4K摄影背景和遥控焦点。
 - 爸妈版（已同步v53）：看电视、看电视剧、看电影、看综艺，以及常用应用快捷入口。安装和来源配置留在家人设置。
 
-![标准版首页（浏览器、合成应用状态，非真机）](docs/images/s112/home-regression/home.png)
+[标准版首页（浏览器、合成应用状态，非真机）](docs/PUBLICATION-PRIVACY.md)
 
-![爸妈版v46首页（浏览器、合成天气与应用，非真机）](docs/images/s119-parents/home.png)
+[爸妈版v46首页（浏览器、合成天气与应用，非真机）](docs/PUBLICATION-PRIVACY.md)
 
 ## 安装与使用
 
@@ -44,7 +44,7 @@ PATH="$PWD/.venv/bin:$PATH" npm run start:checked
 
 配置与家庭服务启动步骤见[部署](docs/DEPLOYMENT.md)，Android构建见[本地构建](docs/ANDROID-LOCAL.md)。系统边界见[小米兼容检查](docs/XIAOMI-COMPATIBILITY.md)，扩展见[开发说明](docs/DEVELOPMENT.md)。
 
-工作流程与原始需求保留在[开发记录](docs/process/README.md)。历史文档中的私有下载链接统一指向[下载说明](docs/DOWNLOADS.md)，不表示历史内测包已公开。公开源码不含私人家庭数据、开发凭证、签名密钥、SDK运行目录或旧私有Git历史。
+公开开发过程说明见[开发记录](docs/process/README.md)。历史文档中的私有下载链接统一指向[下载说明](docs/DOWNLOADS.md)，不表示历史内测包已公开。公开源码不含私人家庭数据、开发凭证、签名密钥、SDK运行目录或旧私有Git历史。
 
 ## 当前验证边界
 
@@ -58,8 +58,8 @@ PATH="$PWD/.venv/bin:$PATH" npm run start:checked
 
 核心代码使用[MIT许可](LICENSE)。字体、图片、依赖与上游连接器分别遵守各自许可，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
-![影片片单（API28模拟器、合成目录，非小米真机）](docs/images/s80-native-parents-mixed-grid.png)
+[影片片单（API28模拟器、合成目录，非小米真机）](docs/PUBLICATION-PRIVACY.md)
 
-![影片详情（API28模拟器、合成资料与配图，非小米真机）](docs/images/s80-native-parents-mixed-detail.png)
+[影片详情（API28模拟器、合成资料与配图，非小米真机）](docs/PUBLICATION-PRIVACY.md)
 
-![旧网页内核的风景兼容首页（Android28模拟器，非小米真机）](docs/images/s80-native-standard-scenic-home.png)
+[旧网页内核的风景兼容首页（Android28模拟器，非小米真机）](docs/PUBLICATION-PRIVACY.md)

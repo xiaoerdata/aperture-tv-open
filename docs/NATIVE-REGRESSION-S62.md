@@ -23,7 +23,7 @@
 
 第一轮测试驱动对空contentDescription调用contentEquals，驱动自身失败，非产品崩溃。第二轮将慢截图放在5秒自动关闭与Back之间，混淆两条任务流；拆开验证后，两种行为均通过。实际截图和回执按各自构建保留，不能把旧黑背板图片当作修复后的效果。
 
-两版各40项完整原生检查通过，见[标准版](verification/s62-native-standard.json)、[爸妈版](verification/s62-native-parents.json)。R3曾通过34项但未覆盖图片自身alpha；R4明确暴露背板alpha=0。快按焦点的旧包确定性用例把新选择1抢回0；修复后保留1并保持可见行焦点，数字键也会取消已排队的闲置隐藏。完整检查后的画面复核发现横向滚动使焦点描边偏移，已在描边绘制中补偿scrollX/Y。标准版定向21项通过，爸妈版曾因EPG空白失败；失败回执保留，不计为通过。随后加入有界重试与30秒失败缓存，完成一次503注入后的两版完整回归，见文末最终结果。原资源包缺失和真实账号未验收继续保持未完成，不填写虚假海报命中率。
+两版各40项完整原生检查通过，见[标准版](PUBLICATION-PRIVACY.md)、[爸妈版](PUBLICATION-PRIVACY.md)。R3曾通过34项但未覆盖图片自身alpha；R4明确暴露背板alpha=0。快按焦点的旧包确定性用例把新选择1抢回0；修复后保留1并保持可见行焦点，数字键也会取消已排队的闲置隐藏。完整检查后的画面复核发现横向滚动使焦点描边偏移，已在描边绘制中补偿scrollX/Y。标准版定向21项通过，爸妈版曾因EPG空白失败；失败回执保留，不计为通过。随后加入有界重试与30秒失败缓存，完成一次503注入后的两版完整回归，见文末最终结果。原资源包缺失和真实账号未验收继续保持未完成，不填写虚假海报命中率。
 
 ## 复现
 
@@ -70,11 +70,11 @@ adb -s emulator-5568 shell am instrument -w -r \
 
 ## 最终回归结果
 
-在EPG重试、版本22和节目表viewport修正后的最终源码上，两版完整40项全部通过（均为`channelsOnly=false`、`skipMovies=false`）。[标准版最终回执](verification/s62-native-standard-final.json)、[爸妈版最终回执](verification/s62-native-parents-final.json)、[源码/已安装APK/驱动/截图绑定](verification/s62-native-final-binding.json)。各注入一次节目单503，审计确认下一次有界重试200；不是仅看脚本退出码。[标准故障审计](verification/s62-standard-epg-fault-audit.json)、[爸妈故障审计](verification/s62-parents-epg-fault-audit.json)。连续两次失败后的30秒缓存到期恢复尚无单独故障注入结果，不混同一次失败后的即时重试。
+在EPG重试、版本22和节目表viewport修正后的最终源码上，两版完整40项全部通过（均为`channelsOnly=false`、`skipMovies=false`）。[标准版最终回执](PUBLICATION-PRIVACY.md)、[爸妈版最终回执](PUBLICATION-PRIVACY.md)、[源码/已安装APK/驱动/截图绑定](PUBLICATION-PRIVACY.md)。各注入一次节目单503，审计确认下一次有界重试200；不是仅看脚本退出码。[标准故障审计](PUBLICATION-PRIVACY.md)、[爸妈故障审计](PUBLICATION-PRIVACY.md)。连续两次失败后的30秒缓存到期恢复尚无单独故障注入结果，不混同一次失败后的即时重试。
 
-最终Android与随包首页输入SHA-256为`cd6acbc83f1b63d42ba64217dbb2852240b535407b662bbc7edb4d3f1633a32f`，与两版ARM签名发行包输入一致。模拟器实际安装的debug APK由设备`base.apk`直接计算摘要，再与对应debug构建产物核对；未拿ARM发行包冒充已运行的x86包。两版ARM release/lint与签名/ABI/39份首页资源检查另见[发行清单](verification/s63-software-acceptance.json)。
+最终Android与随包首页输入SHA-256为`cd6acbc83f1b63d42ba64217dbb2852240b535407b662bbc7edb4d3f1633a32f`，与两版ARM签名发行包输入一致。模拟器实际安装的debug APK由设备`base.apk`直接计算摘要，再与对应debug构建产物核对；未拿ARM发行包冒充已运行的x86包。两版ARM release/lint与签名/ABI/39份首页资源检查另见[发行清单](PUBLICATION-PRIVACY.md)。
 
-生产Java26项与真实HTTP/gzip8项断言通过，[原始TAP](verification/s62-domain-tests.tap)。标准/爸妈最终详情、时间轴、频道与节目表截图均已查看，背板可见、按钮分离、节目表焦点描边随viewport固定。测试数据和全部海报均为合成/自有演示素材，不代表真实资源覆盖率。
+生产Java26项与真实HTTP/gzip8项断言通过，[原始TAP](PUBLICATION-PRIVACY.md)。标准/爸妈最终详情、时间轴、频道与节目表截图均已查看，背板可见、按钮分离、节目表焦点描边随viewport固定。测试数据和全部海报均为合成/自有演示素材，不代表真实资源覆盖率。
 
-![标准版详情：API28 x86、合成片单](images/s62-native-standard-final-detail.png)
-![爸妈版节目表：API28 x86、本地XMLTV](images/s62-native-parents-final-guide.png)
+[标准版详情：API28 x86、合成片单](PUBLICATION-PRIVACY.md)
+[爸妈版节目表：API28 x86、本地XMLTV](PUBLICATION-PRIVACY.md)

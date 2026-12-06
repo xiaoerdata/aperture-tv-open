@@ -14,3 +14,7 @@ integrations/
 .android-local/
 __pycache__/
 *.pyc
+
+# Never commit local publication policy or audit output.
+publication-privacy.json
+publication-*-gate.json

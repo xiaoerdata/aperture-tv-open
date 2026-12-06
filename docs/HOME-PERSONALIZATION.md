@@ -30,8 +30,8 @@
 
 ## 原始素材和证据
 
-[生成素材](../design-assets/s49/README.md)保留内置imagegen工具的提示词、原图和运行时编码。原生位图、HTML/CSS焦点与有限动效分别实现，没有把生成的整张UI图当成可操作页面。
+[生成素材](PUBLICATION-PRIVACY.md)保留内置imagegen工具的提示词、原图和运行时编码。原生位图、HTML/CSS焦点与有限动效分别实现，没有把生成的整张UI图当成可操作页面。
 
-[首页与翻屏检查](verification/s50-home-entries.json)、[个性化检查](verification/s50-home-personal.json)、[壁纸检查](verification/s50-wallpaper-browser.json)、[实际页面动画录制](verification/s50-motion-capture.json)。图像是浏览器1920×1080画面，布局还检查540p/720p逻辑窗口；不代替小米电视WebView、遥控器、实际图标与性能验收。
+[首页与翻屏检查](PUBLICATION-PRIVACY.md)、[个性化检查](PUBLICATION-PRIVACY.md)、[壁纸检查](PUBLICATION-PRIVACY.md)、[实际页面动画录制](PUBLICATION-PRIVACY.md)。图像是浏览器1920×1080画面，布局还检查540p/720p逻辑窗口；不代替小米电视WebView、遥控器、实际图标与性能验收。
 
 安装包版本和发布状态以[项目说明](../README.md)及Release记录为准。S49原始报告与截图作为阶段证据保留；当前布局见[首页与遥控翻屏](HOME-PAGES.md)。

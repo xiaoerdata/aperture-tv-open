@@ -19,12 +19,12 @@
 
 ## 验证范围
 
-[12 组浏览器检查](verification/s102-home-browser-final.json)包含 640×360、960×540、1024×576、1280×720、1920×1080、3840×2160 与不同 DPR，以及 1280×640、960×500 较矮视口；另检查原生/CSS 视口不一致模拟、空相册、自动轮播、后台停止、四屏往返、管理意图和右侧长菜单。合成照片的相册管理另覆盖 960/1920/3840 宽度。真实页面截图见[首页](images/s102-home/home.png)、[设置](images/s102-home/settings.png)、[相册](images/s102-home/album.png)、[相册管理](images/s102-home/album-settings.png)。
+[12 组浏览器检查](PUBLICATION-PRIVACY.md)包含 640×360、960×540、1024×576、1280×720、1920×1080、3840×2160 与不同 DPR，以及 1280×640、960×500 较矮视口；另检查原生/CSS 视口不一致模拟、空相册、自动轮播、后台停止、四屏往返、管理意图和右侧长菜单。合成照片的相册管理另覆盖 960/1920/3840 宽度。真实页面截图见[首页](PUBLICATION-PRIVACY.md)、[设置](PUBLICATION-PRIVACY.md)、[相册](PUBLICATION-PRIVACY.md)、[相册管理](PUBLICATION-PRIVACY.md)。
 
-标准版 ARM32/64 release 已实际构建、对齐与签名；218 项 Android/launcher 输入与包内首页资源逐项一致，产品 DEX 包含新增相册类，签名与版本递增核对见[升级检查](verification/s102-package-upgrade.json)。29 组原生尺寸函数检查为 JVM 验证，不能代替实际 View 绘制和遥控分发。新包不含测试注入类。
+标准版 ARM32/64 release 已实际构建、对齐与签名；218 项 Android/launcher 输入与包内首页资源逐项一致，产品 DEX 包含新增相册类，签名与版本递增核对见[升级检查](PUBLICATION-PRIVACY.md)。29 组原生尺寸函数检查为 JVM 验证，不能代替实际 View 绘制和遥控分发。新包不含测试注入类。
 
 当前没有在线 Android 设备；小米 85 QLED 在原始显示设置下的比例、原生相册进入/管理返回/真实上传、遥控、小爱/米家与原桌面共存仍待实机复测。前版未完成的完整云端矩阵仍保留为待验，不把历史通过或编译成功移作本包通过。
 
-开发过程见 [S101](HOME-REFINEMENT-S101.md)、[过程日志](process/JOURNAL.md)和[第79期底稿](../media/DEVLOG-079.md)。
+开发过程见 [S101](HOME-REFINEMENT-S101.md)、[过程日志](PUBLICATION-PRIVACY.md)和[第79期底稿](PUBLICATION-PRIVACY.md)。
 
 发布前复核补齐屏保设置右侧弹窗，将三列导航调整为实际两列；最终资源包在50秒内重新构建（6任务执行、49复用），旧草稿附件在最终校验后替换，不作为已发布版本。

@@ -26,6 +26,6 @@
 
 优先真机复测：默认显示设置的Logo与比例；天气返回留在开视；连续翻三页无整页跳转；非首条线路退出再续播；20MiB照片扫码上传。异常时保留操作路径与系统日志，不修改电视density来适配应用。
 
-详细记录：[相册与应用](HOME-UPDATES-S108.md) · [天气返回](WEATHER-RETURN-S109.md) · [观看记忆](PLAYBACK-MEMORY-S110.md) · [原位加载](BROWSE-APPEND-S111.md) · [本次发布过程](process/JOURNAL.md)。
+详细记录：[相册与应用](HOME-UPDATES-S108.md) · [天气返回](WEATHER-RETURN-S109.md) · [观看记忆](PLAYBACK-MEMORY-S110.md) · [原位加载](BROWSE-APPEND-S111.md) · [本次发布过程](PUBLICATION-PRIVACY.md)。
 
-![v43首页（浏览器、合成应用状态，非真机）](images/s112/home-regression/home.png)
+[v43首页（浏览器、合成应用状态，非真机）](PUBLICATION-PRIVACY.md)

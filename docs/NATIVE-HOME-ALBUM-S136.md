@@ -21,7 +21,7 @@ KAISHI_NATIVE_RECEIPT=docs/verification/s136-native-compile.json KAISHI_NATIVE_O
 
 原生控件实际生产逻辑在存储/UI替身下运行；Activity在明确生命周期替身下运行，Main返回方法逐字提取执行。浏览器加载完整HTTPS首页，方向键进入照片页；只把自定义scheme发送替换成记录，验证只请求一次原生页、网页照片层关闭、恢复焦点不重入，以及三个分辨率返回0/1/3。它没有执行Android图片绘制或海信合成器。
 
-[原生控件](verification/s131-album-native.json) · [页面与返回](verification/s136-home-album-native.json) · [网页到原生的切换](verification/s136-home-album-browser.json) · [原生API编译](verification/s136-native-compile.json)
+[原生控件](PUBLICATION-PRIVACY.md) · [页面与返回](PUBLICATION-PRIVACY.md) · [网页到原生的切换](PUBLICATION-PRIVACY.md) · [原生API编译](PUBLICATION-PRIVACY.md)
 
 ## 海信覆盖复测
 

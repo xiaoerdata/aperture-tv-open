@@ -53,6 +53,6 @@
 - 原生 Activity 的新布局尚无本轮运行截图，需按既定分工在小米真机核对密度、截字、焦点与播放器浮层；当前证据只覆盖编译与共享策略。
 - 未进行打包、签名、上传、公开仓库推送或 Hub 展示同步。22张生图参考不进入APK。
 
-完整提示词：[设计资料](../design-assets/s58/README.md)。过程：[S58](process/JOURNAL.md)。媒体稿：[第44期](../media/DEVLOG-044.md)。
+完整提示词：[设计资料](PUBLICATION-PRIVACY.md)。过程：[S58](PUBLICATION-PRIVACY.md)。媒体稿：[第44期](PUBLICATION-PRIVACY.md)。
 
-逐项交付核对与当前文件摘要见 [S58完成核对](verification/s58-completion.json)。本轮完成范围为页面设计、源码实现和开发验证；真机验收按用户既定分工另行执行。
+逐项交付核对与当前文件摘要见 [S58完成核对](PUBLICATION-PRIVACY.md)。本轮完成范围为页面设计、源码实现和开发验证；真机验收按用户既定分工另行执行。

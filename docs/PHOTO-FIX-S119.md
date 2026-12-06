@@ -15,8 +15,8 @@
 - `scripts/s119-native-gallery-test.py` 执行生产NativeGallery的菜单和确认回调，18项检查通过。Android视图、对话框、存储为明确JVM替身；实际文件删除沿用GalleryStore，不能以该替身声称电视触控/遥控、原生绘制或用户相片已经验收。
 - 126份当前Java源码定向编译及29项尺寸案例、12组标准首页回归通过；爸妈版回归独立保留。没有修改电视全局density或分辨率。
 
-[兼容检查](verification/s119-photo-browser.json) · [菜单回调检查](verification/s119-native-gallery.json) · [原生编译](verification/s119-native-compile.json) · [标准首页](verification/s119-home-regression.json) · [爸妈版](verification/s119-parents-browser.json)
+[兼容检查](PUBLICATION-PRIVACY.md) · [菜单回调检查](PUBLICATION-PRIVACY.md) · [原生编译](PUBLICATION-PRIVACY.md) · [标准首页](PUBLICATION-PRIVACY.md) · [爸妈版](PUBLICATION-PRIVACY.md)
 
 优先真机复测：同签名覆盖安装后原照片仍在；关闭上传二维码返回照片屏即可显示；重复进入无空态遮挡；原生管理中“保留”不删、“删除”仅删所选照片；间隔设置保存，后台再回来旧弹窗不再操作。
 
-![修复后照片舞台：浏览器兼容夹具、合成纯色照片，非真机](images/s119-photo-fix/home-1920.png)
+[修复后照片舞台：浏览器兼容夹具、合成纯色照片，非真机](PUBLICATION-PRIVACY.md)

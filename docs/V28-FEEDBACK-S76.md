@@ -46,16 +46,16 @@
 
 首页为Chromium浏览器合成数据预览；原生详情/选集来自Android28软件模拟器、合成目录与留存授权短片，不是小米真机截图。截图与APK摘要以S76验证回执绑定。
 
-![标准版首页（浏览器）](images/s76-home-1280.png)
+[标准版首页（浏览器）](PUBLICATION-PRIVACY.md)
 
-![爸妈版首页（浏览器）](images/s76-parents-1280.png)
+[爸妈版首页（浏览器）](PUBLICATION-PRIVACY.md)
 
-![原生长标题详情（模拟器）](images/s76-native-standard-detail.png)
+[原生长标题详情（模拟器）](PUBLICATION-PRIVACY.md)
 
-![原生播放器选集（模拟器）](images/s76-native-standard-episodes.png)
+[原生播放器选集（模拟器）](PUBLICATION-PRIVACY.md)
 
 ## 最终软件验收
 
-两版均27条Android系统输入通过。包含短于5秒的换线续播修复；标准版4225ms→6880ms、爸妈版35ms→1472ms，后值含操作等待时间。两版release/Lint、稳定签名与源码/资产核对通过。4组首页和13组天气屏保浏览器任务通过。完整摘要见[绑定回执](verification/s76-summary.json)，原生记录见[两版系统输入](verification/s76-native.json)。
+两版均27条Android系统输入通过。包含短于5秒的换线续播修复；标准版4225ms→6880ms、爸妈版35ms→1472ms，后值含操作等待时间。两版release/Lint、稳定签名与源码/资产核对通过。4组首页和13组天气屏保浏览器任务通过。完整摘要见[绑定回执](PUBLICATION-PRIVACY.md)，原生记录见[两版系统输入](PUBLICATION-PRIVACY.md)。
 
 这些是本地v29候选的证据；未公开发行。玻璃首页Android窗口亮屏、小米私有屏保、原生小爱/米家、中文TTS实机、WorkBuddy文件发布、外部10部资源首播率及连续2小时使用仍待实测。

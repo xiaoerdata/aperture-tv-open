@@ -11,7 +11,7 @@
 | 标准版 | 81.55 MiB | 28.61 MiB（35.09%） | 52.94 MiB |
 | 爸妈版 | 81.56 MiB | 28.61 MiB（35.08%） | 52.94 MiB |
 
-**右列是估算，尚未生成瘦身APK。** ZIP对齐、生成元数据、签名和本地未发布的新Logo等会改变实际字节数。完整原始字节、分组和摘要见[基线报告](verification/s55-apk-size-baseline.json)。公开v18附件未改动；没有重封装或重签旧APK。
+**右列是估算，尚未生成瘦身APK。** ZIP对齐、生成元数据、签名和本地未发布的新Logo等会改变实际字节数。完整原始字节、分组和摘要见[基线报告](PUBLICATION-PRIVACY.md)。公开v18附件未改动；没有重封装或重签旧APK。
 
 本阶段保留四张4K壁纸、全部JAR/JS/Python插件能力及既有Python依赖，继续使用现有播放器、SMB/WebDAV和NAS逻辑。没有启用新的代码混淆或删除反射调用所需类。壁纸约16.6 MiB，是另一个体积来源；画质与离线可用性已有明确要求，本阶段保留原图。
 
@@ -33,7 +33,7 @@ APERTURE_ANDROID_ABIS=x86 npm run android:apk -- --edition standard
 
 `python3 scripts/analyze-apk-size.py --apk 路径/标准版.apk 路径/爸妈版.apk --output artifacts/new-size-report.json`只读分析，不生成APK，不修改旧签名。
 
-`gradle --offline -q -p android :app:kaishiAbiReport`只查看打包配置，不编译Java/Python或组装APK。定向验证与边界见[本轮记录](verification/s55-abi-policy.json)。本轮无APK构建、无安装、无上传；下一次版本发布时需递增版本，重新构建两版、核对真实体积、实际ABI、Python冷启动和NAS/直播/影视。
+`gradle --offline -q -p android :app:kaishiAbiReport`只查看打包配置，不编译Java/Python或组装APK。定向验证与边界见[本轮记录](PUBLICATION-PRIVACY.md)。本轮无APK构建、无安装、无上传；下一次版本发布时需递增版本，重新构建两版、核对真实体积、实际ABI、Python冷启动和NAS/直播/影视。
 
 ## v19实际签名包
 
@@ -44,7 +44,7 @@ APERTURE_ANDROID_ABIS=x86 npm run android:apk -- --edition standard
 | 标准版 | 81.55 MiB | 52.61 MiB | 35.49% |
 | 爸妈版 | 81.56 MiB | 52.63 MiB | 35.47% |
 
-原生库与Python的实际ABI均核对为ARM32/64，无x86残留；四张4K壁纸字节不变。每架构Python依赖的有效文件仍为642项，没有增删；352项pyc仅编译头变化，代码部分相同，其他文件相同。此比较不冒充ARM电视的Python冷启动验收。见[实际体积](verification/s56-apk-size.json)与[依赖对照](verification/s56-python-payload.json)。新影视资料、图片缓存为运行时有界缓存，生图UI参考不打入APK。
+原生库与Python的实际ABI均核对为ARM32/64，无x86残留；四张4K壁纸字节不变。每架构Python依赖的有效文件仍为642项，没有增删；352项pyc仅编译头变化，代码部分相同，其他文件相同。此比较不冒充ARM电视的Python冷启动验收。见[实际体积](PUBLICATION-PRIVACY.md)与[依赖对照](PUBLICATION-PRIVACY.md)。新影视资料、图片缓存为运行时有界缓存，生图UI参考不打入APK。
 
 ## v20紧凑UI版本
 

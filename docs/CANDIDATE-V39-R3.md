@@ -4,7 +4,7 @@
 
 ## 定位结论
 
-真实旧内核相册超时的根因仍为 **unknown**。现有链路依赖精确URL的 `onPageFinished` 后再发ready探测；原来只有loading/timeout不足以知道卡在哪里。云端报告中的egl错误、缺少console异常、两次墙上间隔均不能单独定因。当前工具无法读取所给Library原件，没有接收ZIP或声称亲自读过原日志，见[协调摘要](verification/s96-parent-cloud-reported.json)。
+真实旧内核相册超时的根因仍为 **unknown**。现有链路依赖精确URL的 `onPageFinished` 后再发ready探测；原来只有loading/timeout不足以知道卡在哪里。云端报告中的egl错误、缺少console异常、两次墙上间隔均不能单独定因。当前工具无法读取所给Library原件，没有接收ZIP或声称亲自读过原日志，见[协调摘要](PUBLICATION-PRIVACY.md)。
 
 新增 `KaishiGallery` 固定字段本地日志和设置中“相册加载记录”：Activity会话、代次、单调时间、前后台与焦点、文档开始/提交/完成及精确URL匹配布尔值、资源类别命中/拒绝/失败、API快照结果、ready请求/回调/固定结果、deadline启停/到期及剩余预算。旧会话不能覆盖新会话的记录。最近会话最多160条，资源成功按类别限量；没有网络遥测。
 
@@ -22,9 +22,9 @@
 
 ## 本地证据与边界
 
-- [模型检查](verification/s96-unit-final.json)：18确认、16帧门槛、26期限、9焦点组合、4组首页路由，以及25项阶段/快照检查通过；包含暂停、取消、ready、到期历史延迟、换代及迟到回调。首次模型回执保留，没有覆盖。
-- [资产审阅](verification/s96-asset-audit.json)：三份既有JS按ECMAScript2017语法解析通过；CSS存在clamp/inset/gap，仅记兼容待验，没有把它们当超时根因，也没有改资产。
-- [探针编译](verification/s96-probe-compile.json)：javac/D8均exit0，未执行。保留R1和修正R2所有用例，配对downTime和 `openedAt-1` 保持不变。只把版本断言升级到实际39，并让受控页面明确选用网页路径；不能用该覆盖选择证明真实旧内核网页可用。
+- [模型检查](PUBLICATION-PRIVACY.md)：18确认、16帧门槛、26期限、9焦点组合、4组首页路由，以及25项阶段/快照检查通过；包含暂停、取消、ready、到期历史延迟、换代及迟到回调。首次模型回执保留，没有覆盖。
+- [资产审阅](PUBLICATION-PRIVACY.md)：三份既有JS按ECMAScript2017语法解析通过；CSS存在clamp/inset/gap，仅记兼容待验，没有把它们当超时根因，也没有改资产。
+- [探针编译](PUBLICATION-PRIVACY.md)：javac/D8均exit0，未执行。保留R1和修正R2所有用例，配对downTime和 `openedAt-1` 保持不变。只把版本断言升级到实际39，并让受控页面明确选用网页路径；不能用该覆盖选择证明真实旧内核网页可用。
 - 216项Android/launcher输入指纹 `53c55cb4838dfeef8ecf09292becea729ae3f5b0604caa6fe43091f970d3a325`，ARM/x86签名候选同源，沿用既有发行证书，测试类不进入产品APK。完整路径、字节数、SHA和精确提交见交接清单。
 
 本机没有执行Android设备矩阵。v38的R1/R2通过是协调方给出的父版本结果，不能充作v39通过。真实WebView66、原生照片UI、正式ARM、小米默认显示/HOME/小爱/米家、真实上传与现代玻璃路径仍需分别验收。

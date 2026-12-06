@@ -9,6 +9,6 @@
 - [标准版APK](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.49/kaishi-v52-standard-arm.apk) · [校验](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.49/SHA256SUMS)
 - [爸妈版APK](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.49/kaishi-v52-parents-arm.apk) · [校验](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.49/SHA256SUMS-parents)
 
-[原因、验证与WorkBuddy复测](ANDROID14-BACK-S142.md) · [开发记录](process/JOURNAL.md) · [过程底稿](../media/DEVLOG-100.md)
+[原因、验证与WorkBuddy复测](ANDROID14-BACK-S142.md) · [开发记录](PUBLICATION-PRIVACY.md) · [过程底稿](PUBLICATION-PRIVACY.md)
 
 本轮核实AOSP分发遗漏、执行本地双入口逻辑检查、编译Android设备驱动。没有连接用户电视，**尚未完成该机Android14返回及真实来源播放验收**；不能用本地替身通过代替真机结论。发行签名、构建和完整下载结果以发行页与测试清单为准。

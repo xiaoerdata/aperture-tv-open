@@ -15,7 +15,7 @@
 
 ## 背景
 
-`public/launcher/carezza-4k.jpg`实际3840×2160，2,471,360字节。来源摄影5760×3240；下载Commons的4K衍生文件后没有改像素。作者Cem Sagisman、CC0，详细来源和SHA-256见THIRD_PARTY_NOTICES。背景内置到APK，通过精确HTTPS白名单读取，不访问外部图床；CSS独立叠加暗色层，仅下半区域以渐变遮罩模糊。另新增三张世界风景，可在设置→壁纸切换，两版独立保存；来源与尺寸见[素材清单](verification/s48-wallpapers.json)。
+`public/launcher/carezza-4k.jpg`实际3840×2160，2,471,360字节。来源摄影5760×3240；下载Commons的4K衍生文件后没有改像素。作者Cem Sagisman、CC0，详细来源和SHA-256见THIRD_PARTY_NOTICES。背景内置到APK，通过精确HTTPS白名单读取，不访问外部图床；CSS独立叠加暗色层，仅下半区域以渐变遮罩模糊。另新增三张世界风景，可在设置→壁纸切换，两版独立保存；来源与尺寸见[素材清单](PUBLICATION-PRIVACY.md)。
 
 早期未采用的背景尝试保留在media/research/background-4k。S49另内置imagegen生成的1672×941“暮色湖面”，它是第五个可选背景，明确不标为原生4K；原图与生成过程见design-assets/s49/README.md。
 
@@ -27,7 +27,7 @@
 
 主报告：verification/tv-controls.json、s31-launcher.json、s31-cinema.json、s31-native-household.json、s31-native-api.json、background-4k.json。实际截图在images/remote-final-*与s31-standard/parents-*。真实遥控、小米固件、WebView性能、原生控件渲染、NAS硬件和两小时稳定性仍待验收。
 
-S50定向证据：[首屏、21组电视布局与三屏回焦](verification/s50-home-entries.json)、[两版遥控](verification/s50-tv-controls.json)、[摘要与预设](verification/s50-home-personal.json)、[壁纸](verification/s50-wallpaper-browser.json)。截图来自桌面Chromium，应用/NAS状态为合成数据，不代表小米实机通过。S48/S49报告保留，不覆盖。
+S50定向证据：[首屏、21组电视布局与三屏回焦](PUBLICATION-PRIVACY.md)、[两版遥控](PUBLICATION-PRIVACY.md)、[摘要与预设](PUBLICATION-PRIVACY.md)、[壁纸](PUBLICATION-PRIVACY.md)。截图来自桌面Chromium，应用/NAS状态为合成数据，不代表小米实机通过。S48/S49报告保留，不覆盖。
 
 
 ## S53 · 返回原生桌面

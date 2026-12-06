@@ -4,7 +4,7 @@
 
 ## 已知事实与未定因
 
-[协调方报告](verification/s97-parent-cloud-reported.json)区分三层：旧候选的真实原生相册冷暖/取消/返回通过；R1受控51通过；R2正式用例在21项后失败，原 `last.closed && !uploaded` 未拆分，失败支仍未知。独立退出诊断没有复现，不能当正式通过。原R3全局Back UP跨出应用报注入权限异常，只有前9项原生检查通过，网页与照片路径没有运行。
+[协调方报告](PUBLICATION-PRIVACY.md)区分三层：旧候选的真实原生相册冷暖/取消/返回通过；R1受控51通过；R2正式用例在21项后失败，原 `last.closed && !uploaded` 未拆分，失败支仍未知。独立退出诊断没有复现，不能当正式通过。原R3全局Back UP跨出应用报注入权限异常，只有前9项原生检查通过，网页与照片路径没有运行。
 
 原ZIP未到本机、未核其hash；报告值和原件事实分开记录。此次修补已确定的结束窗口及测试缺口，不宣称已重现/定因正式失败，也不把它说成v39独有问题。
 
@@ -29,15 +29,15 @@
 | 输入 | 明确探针Activity、所属包、焦点Window；同downTime的DOWN/UP只在捕获目标内dispatch。DOWN关闭或更换目标时UP明确未投递 |
 | 失败报告 | teardown、组装、写回失败均变为ok:false；SecurityException不会被忽略或当通过，无全局注入、无新权限 |
 
-[逐例清单](verification/s97-case-inventory-final.json)列出新增finish-before-pause、队列启动/队列UI、晚到错误状态、pause/resume不复活、destroy后回调、网页到原生owner切换、新明确原生fake确认、重复结束及迟到刷新用例。fake初始closed仍为false，只在真实close调用后改变；20秒是注入fake的有限释放闸门，不是产品超时延长，fake等待超时不能通过迟到URL分支。
+[逐例清单](PUBLICATION-PRIVACY.md)列出新增finish-before-pause、队列启动/队列UI、晚到错误状态、pause/resume不复活、destroy后回调、网页到原生owner切换、新明确原生fake确认、重复结束及迟到刷新用例。fake初始closed仍为false，只在真实close调用后改变；20秒是注入fake的有限释放闸门，不是产品超时延长，fake等待超时不能通过迟到URL分支。
 
 `ProbeKeys`属于app内部/隔离输入层，不能替代系统遥控器全链。真实应用Back、三键诊断/原焦点、原生相册冷暖、四观看入口无来源/Back、退出取消和保数据仍需云端分别重验。
 
 ## 本地验证
 
-[模型回执](verification/s97-unit-final.json)：原18/16/26/9/25模型、4组首页路由和新增16项上传代次模型通过。标准ARM/x86构建签名通过；217项产品输入相同：`3128e0896c95a3c7bbfc23455d269755ae8db03d7ce5a1891603cf28998e94a1`，证书沿用既有发行身份。
+[模型回执](PUBLICATION-PRIVACY.md)：原18/16/26/9/25模型、4组首页路由和新增16项上传代次模型通过。标准ARM/x86构建签名通过；217项产品输入相同：`3128e0896c95a3c7bbfc23455d269755ae8db03d7ce5a1891603cf28998e94a1`，证书沿用既有发行身份。
 
-[最终探针编译](verification/s97-probe-compile-frozen.json)：javac/D8 exit0，仅编译。本轮本机未执行Android用例，没有真实listener、资源网络、用户LAN、真实照片或权限操作。此前探针编译结果保留为较早测试源，不能代替最终来源执行。旧d727的实际通过不当作修订候选通过。
+[最终探针编译](PUBLICATION-PRIVACY.md)：javac/D8 exit0，仅编译。本轮本机未执行Android用例，没有真实listener、资源网络、用户LAN、真实照片或权限操作。此前探针编译结果保留为较早测试源，不能代替最终来源执行。旧d727的实际通过不当作修订候选通过。
 
 ## 云端顺序
 

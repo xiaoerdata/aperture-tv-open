@@ -22,12 +22,12 @@
 
 18项留言增删改、授权、版本冲突、过期和中途关闭检查通过；手机浏览器使用生产协议的真实回环HTTP服务完成增删改，覆盖320/390/760px。原生二维码编码结果经OpenCV独立解码。12组首页浏览器回归通过，另检查运行中540p/1080p/4K及较矮窗口、图标中心、天气曲线断点、遥控滚动、七日温区、城市切换和断网空态。
 
-回执见[扫码与天气](verification/s105-phone-weather.json)、[首页回归](verification/s105-home-regression.json)、[编译](verification/s105-native-compile.json)和[包一致性](verification/s105-release-candidate.json)。候选阶段的`published:false`描述当时状态，正式发布与匿名下载读回另以公开发行回执记录。
+回执见[扫码与天气](PUBLICATION-PRIVACY.md)、[首页回归](PUBLICATION-PRIVACY.md)、[编译](PUBLICATION-PRIVACY.md)和[包一致性](PUBLICATION-PRIVACY.md)。候选阶段的`published:false`描述当时状态，正式发布与匿名下载读回另以公开发行回执记录。
 
 **尚无本轮小米真机验收。** 默认显示设置下的原生比例、真实手机跨设备扫码、上传照片及留言持久化仍待复测；浏览器、回环协议和编译通过不能代替小米85 QLED实机结果。旧完整云端矩阵也未据此改为通过。
 
-![24小时天气（浏览器、合成数据，非真机）](images/s105/weather-hours.png)
+[24小时天气（浏览器、合成数据，非真机）](PUBLICATION-PRIVACY.md)
 
-![七日天气（浏览器、合成数据，非真机）](images/s105/weather-days.png)
+[七日天气（浏览器、合成数据，非真机）](PUBLICATION-PRIVACY.md)
 
-开发过程与[第81期底稿](../media/DEVLOG-081.md)一并保留。
+开发过程与[第81期底稿](PUBLICATION-PRIVACY.md)一并保留。

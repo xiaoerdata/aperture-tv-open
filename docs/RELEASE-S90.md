@@ -13,9 +13,9 @@ v33 在小米 85 QLED 默认 density 320 下仍不可用，本版不把上一轮
 
 ## 验证与限制
 
-[启动三组对照](verification/s90-packaged-startup-browser.json)：v33 原包在 appassets 地址的桌面 Chromium 测试中，提前跳转后出现时钟横杠、API缺失与按钮未绑定；只替换屏保守卫即恢复。
+[启动三组对照](PUBLICATION-PRIVACY.md)：v33 原包在 appassets 地址的桌面 Chromium 测试中，提前跳转后出现时钟横杠、API缺失与按钮未绑定；只替换屏保守卫即恢复。
 
-[5组视口检查](verification/s90-viewport-browser.json)、[16组确认键](verification/s90-home-watch-confirm-browser.json)、[设置入口](verification/s90-home-settings-browser.json)、[Android WebView](verification/s90-webview-native.json)。原生测试使用 Android28 / WebView66，旧版最终也正常，因此不能据此声称已在小米内核复现并修好。该测试使用省略大图字体的隔离诊断包，并绕过产品玻璃首页要求 WebView≥89 的入口门槛，不属于完整产品验收。
+[5组视口检查](PUBLICATION-PRIVACY.md)、[16组确认键](PUBLICATION-PRIVACY.md)、[设置入口](PUBLICATION-PRIVACY.md)、[Android WebView](PUBLICATION-PRIVACY.md)。原生测试使用 Android28 / WebView66，旧版最终也正常，因此不能据此声称已在小米内核复现并修好。该测试使用省略大图字体的隔离诊断包，并绕过产品玻璃首页要求 WebView≥89 的入口门槛，不属于完整产品验收。
 
 默认桌面、开机进入、HOME分发和显式返回原小米桌面依赖固件，开发环境尚无这台电视。系统拒绝角色授权时不会伪装成功或强行改系统。
 
@@ -32,4 +32,4 @@ v33 在小米 85 QLED 默认 density 320 下仍不可用，本版不把上一轮
 
 ## 历史版本复核
 
-[公开源码对照](verification/s90-pre-v30-review.json)覆盖v27、v28、v29、v30和v33。v29与v30的整个网页首页树一致，设计画布1920×1080与观看卡片380×132保持不变。屏保启动导航从v29已有，本次不能称为v30特有的新回归。尚无同一设备的旧版内核、首页模式与显示状态记录，需保留这一限制。
+[公开源码对照](PUBLICATION-PRIVACY.md)覆盖v27、v28、v29、v30和v33。v29与v30的整个网页首页树一致，设计画布1920×1080与观看卡片380×132保持不变。屏保启动导航从v29已有，本次不能称为v30特有的新回归。尚无同一设备的旧版内核、首页模式与显示状态记录，需保留这一限制。

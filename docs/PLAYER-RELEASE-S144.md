@@ -24,7 +24,7 @@ python3 scripts/s142-system-back-test.py
 
 44项流媒体HTTP/range/策略检查、23项原返回及38项独立系统入口/直播恢复检查通过；133份原生API与29项尺寸检查分别记录。两版实际构建和发布摘要见[V53](RELEASE-V53.md)。
 
-[真实OkHttp释放检查](verification/s144-player-release.json) · [原生API编译](verification/s144-native-compile.json) · [流媒体回归](verification/s129-stream.json) · [系统入口](verification/s142-system-back.json) · [Android驱动构建](verification/s144-device-driver.json)
+[真实OkHttp释放检查](PUBLICATION-PRIVACY.md) · [原生API编译](PUBLICATION-PRIVACY.md) · [流媒体回归](PUBLICATION-PRIVACY.md) · [系统入口](PUBLICATION-PRIVACY.md) · [Android驱动构建](PUBLICATION-PRIVACY.md)
 
 ## Android释放驱动与真机复测
 

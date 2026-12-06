@@ -1,6 +1,6 @@
 # Android TV 模拟器检查
 
-S35 在官方 Android TV API26 x86 revision14、WebView58.0.3029.125 中实际安装并启动了原 v10 两版 APK。模拟器37.2.12使用软件CPU/SwiftShader，无KVM；不是小米电视或物理遥控器。证据见 [实际Android报告](verification/android-tv-api26.json)。
+S35 在官方 Android TV API26 x86 revision14、WebView58.0.3029.125 中实际安装并启动了原 v10 两版 APK。模拟器37.2.12使用软件CPU/SwiftShader，无KVM；不是小米电视或物理遥控器。证据见 [实际Android报告](PUBLICATION-PRIVACY.md)。
 
 标准版：原生首页显示，ADB方向键可从直播依次移动到屏幕下方设置并打开；继续滚动列表进入首页样式，选择简洁首页，结束应用后重开，偏好仍在。爸妈版：三个观看入口实际显示。两个包的偏好分别读取，标准版true没有自动复制给爸妈版。首页按钮实际目标96px（213dpi，约72dp），系统设置列表项64px（约48dp），不能把所有原生控件都称为72dp。
 

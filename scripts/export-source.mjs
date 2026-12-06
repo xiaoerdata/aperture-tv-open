@@ -13,14 +13,20 @@ if(!output.startsWith(artifacts+sep)||!output.endsWith('.tar.gz'))throw new Erro
 try{await lstat(output);throw new Error('Source archive already exists; preserved unchanged. Choose a new --output path.');}catch(error){if(error.code!=='ENOENT')throw error;}
 const temp=await mkdtemp(join(tmpdir(),'aperture-export-')),target=join(temp,'aperture-tv');
 let publicationTemp;
-const roots=['AGENTS.md','INSTALL.md','README.md','LICENSE','THIRD_PARTY_NOTICES.md','CONTRIBUTING.md','SECURITY.md','package.json','package-lock.json','requirements.txt','.gitignore','.github','shared','server','public','android','examples','docs','tests','scripts','media','design-assets','deploy'];
+const roots=['AGENTS.md','INSTALL.md','README.md','LICENSE','THIRD_PARTY_NOTICES.md','CONTRIBUTING.md','SECURITY.md','package.json','package-lock.json','requirements.txt','.gitignore','.github','shared','server','public','android','examples','docs','tests','scripts','design-assets','deploy'];
 const skip=new Set(['.data','.env','.venv','node_modules','artifacts','integrations','output','build','.gradle','local.properties','__pycache__']);
 const manifest=[];
-async function copy(path){const stat=await lstat(path);if(stat.isSymbolicLink())throw new Error('Symlink rejected');const rel=relative(root,path);if(stat.isDirectory()){for(const child of await readdir(path))if(!skip.has(child))await copy(join(path,child));return;}if(!stat.isFile()||['.keystore','.jks','.pyc'].includes(extname(path)))throw new Error('Unexpected export file');const dest=join(target,rel);await mkdir(resolve(dest,'..'),{recursive:true});await cp(path,dest);const data=await readFile(path);manifest.push({path:rel,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')});}
+// Raw process evidence and stage-specific signing/publication scripts stay private.
+function privateSource(rel){const p=rel.split(sep).join('/');return /^(docs\/(images|verification)(\/|$)|docs\/process\/(?!README\.md$)|design-assets\/s[^/]*(\/|$)|media(\/|$)|scripts\/s\d+-(?:build-candidates?|build-parents|build-device-test|prepare-source|upload-source|release-gate|freeze-candidate|final-delivery))/.test(p)||/\.(?:key|pem|p12|pfx|log|tap)$/.test(p);}
+
+async function copy(path){const stat=await lstat(path);if(stat.isSymbolicLink())throw new Error('Symlink rejected');const rel=relative(root,path);if(privateSource(rel))return;if(stat.isDirectory()){for(const child of await readdir(path))if(!skip.has(child))await copy(join(path,child));return;}if(!stat.isFile()||['.keystore','.jks','.pyc'].includes(extname(path)))throw new Error('Unexpected export file');const dest=join(target,rel);await mkdir(resolve(dest,'..'),{recursive:true});await cp(path,dest);const data=await readFile(path);manifest.push({path:rel,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')});}
 try{
   for(const name of roots)await copy(join(root,name));
   const provenance=await sourceProvenance(root,await androidSource(root));
   await writeFile(join(target,'SOURCE-MANIFEST.json'),JSON.stringify({format:'aperture-source/v1',version,source:{commit:provenance.sourceCommit,workingTreeDirty:provenance.workingTreeDirty},files:manifest,excludes:['family data','credentials','private Hub integration','downloaded SDK/JDK/test runtimes','unselected generated output','private preview binaries and raw account evidence']},null,2));
+  // The caller must supply a private host/asset policy; use the final staged bytes.
+  const gate=spawnSync('python3',[join(root,'scripts/publication-privacy.py'),'--directory',target,'--receipt',join(artifacts,'publication-source-gate.json')],{stdio:'inherit'});
+  if(gate.status!==0)throw new Error('Publication privacy gate failed');
   await mkdir(dirname(output),{recursive:true});
   publicationTemp=await mkdtemp(join(dirname(output),'.aperture-source-'));
   const archive=join(publicationTemp,'source.tar.gz');

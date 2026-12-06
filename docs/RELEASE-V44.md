@@ -22,6 +22,6 @@ APK 55,380,284字节，约52.8 MiB；SHA-256：`224685d61844d4b9d3291e18c9da77a8
 
 13项生产应用发现逻辑检查使用PackageManager替身；33项日期/排序/JSON与XML导入检查、9项固定排序按钮与焦点检查通过。原位分页、编译与12组浏览器视口回归分别记录。排序按钮检查为JVM视图替身；首页图片为浏览器、合成应用状态。没有连接小米电视，不代表实际遥控、解码、固件桌面与跨手机上传验收。
 
-详见[应用检查](verification/s113-installed-apps.json)、[日期检查](verification/s114-cinema-dates.json)、[排序入口检查](verification/s114-sort-rail.json)、[浏览器回归](verification/s114-home-browser.json)、[开发记录](process/JOURNAL.md)。
+详见[应用检查](PUBLICATION-PRIVACY.md)、[日期检查](PUBLICATION-PRIVACY.md)、[排序入口检查](PUBLICATION-PRIVACY.md)、[浏览器回归](PUBLICATION-PRIVACY.md)、[开发记录](PUBLICATION-PRIVACY.md)。
 
-![首页回归：浏览器、合成应用，非真机](images/s114/home-regression/home.png)
+[首页回归：浏览器、合成应用，非真机](PUBLICATION-PRIVACY.md)

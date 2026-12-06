@@ -30,4 +30,4 @@
 - 领域：`tests/cinema-browse.test.mjs`、既有台标地址、EPG、资源包与播放会话测试。工具目录通过环境变量设置，见ANDROID-LOCAL。
 - 下载版保持ARM32/64及既有发行签名，和模拟器包分别构建、核对源码/编译输入；测试驱动不进入产品。
 
-领域分批验证见[10组记录](verification/s70-domain-summary.json)，首页浏览器验证见[任务记录](verification/s70-home-browser.json)。最终原生结果与发行绑定见[验收清单](ACCEPTANCE-S70.md)；过程日志保留未通过的候选与原因。小米真机的换台焦点、具体输入法、系统返回、小爱、米家、NAS与WorkBuddy仍需维护者复验；不把v24报告中的通过项自动变成v26通过项。
+领域分批验证见[10组记录](PUBLICATION-PRIVACY.md)，首页浏览器验证见[任务记录](PUBLICATION-PRIVACY.md)。最终原生结果与发行绑定见[验收清单](ACCEPTANCE-S70.md)；过程日志保留未通过的候选与原因。小米真机的换台焦点、具体输入法、系统返回、小爱、米家、NAS与WorkBuddy仍需维护者复验；不把v24报告中的通过项自动变成v26通过项。

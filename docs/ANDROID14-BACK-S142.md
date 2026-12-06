@@ -22,7 +22,7 @@ V51真机反馈来自小米MiTV-MTSU0、Android14/API34，1080p输出、density3
 
 133份源码API编译与29项尺寸检查，以及既有22项Timeline、10项Cinema、8项NAS、34项直播侧栏/3项线路与10项来源返回分别记录。安装包构建和公开下载校验另见[V52](RELEASE-V52.md)。新夹具初次因重复字段及私有方法引用编译失败，修正夹具后通过；产品源码未因此放宽访问权限。
 
-[系统返回检查](verification/s142-system-back.json) · [平台源码来源](verification/s142-platform-source.json) · [原生API](verification/s142-native-compile.json) · [设备驱动构建](verification/s142-device-driver.json)
+[系统返回检查](PUBLICATION-PRIVACY.md) · [平台源码来源](PUBLICATION-PRIVACY.md) · [原生API](PUBLICATION-PRIVACY.md) · [设备驱动构建](PUBLICATION-PRIVACY.md)
 
 ## WorkBuddy复测
 

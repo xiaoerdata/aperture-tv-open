@@ -31,4 +31,4 @@ Java使用既有本地JDK及缓存依赖，无Gradle构建或APK产物。容量�
 
 首次执行因清理后的工作区没有ajv依赖而失败，按锁文件安装依赖后通过。没有更改依赖版本或为通过测试调整生产校验。本轮不涉及UI改版，没有新界面截图；没有小米真机遥控、原生渲染或互联网资源站验收。
 
-[容量证据](verification/s121-resource-capacity.json) · [原有回归](verification/s121-resource-regression.json) · [日志](process/JOURNAL.md) · [传播编辑稿](../media/DEVLOG-094.md)
+[容量证据](PUBLICATION-PRIVACY.md) · [原有回归](PUBLICATION-PRIVACY.md) · [日志](PUBLICATION-PRIVACY.md) · [传播编辑稿](PUBLICATION-PRIVACY.md)

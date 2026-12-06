@@ -53,4 +53,4 @@ node scripts/seal-nas-config.mjs --request /private/tv-request.json --input /pri
 - `npm run check:native`：双版API编译。Android Activity、CookieManager、Keystore、实际扫码、老电视内存/焦点、HTTPS部署与五类NAS硬件仍需实体设备验证。
 - `node scripts/browser-nas-grant-qa.mjs`：实际390px手机授权页验证NAS默认不勾选；明确选择后只发现读取+NAS工具，未附带场景/内容写权限。此脚本是S29打包后的复现补充，不在5f5891c冻结源码包内；该源码包仍包含S28原授权实现。
 
-本轮记录和传播素材见[JOURNAL S28](process/JOURNAL.md)、[第十六期](../media/DEVLOG-016.md)。截图和动画均标明合成/浏览器/JVM，不混作实机。
+本轮记录和传播素材见[JOURNAL S28](PUBLICATION-PRIVACY.md)、[第十六期](PUBLICATION-PRIVACY.md)。截图和动画均标明合成/浏览器/JVM，不混作实机。

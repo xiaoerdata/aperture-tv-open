@@ -42,6 +42,6 @@ CHROMIUM_PATH=/opt/google/chrome/chrome node scripts/s109-weather-return-browser
 KAISHI_NATIVE_OUTPUT=artifacts/s109-check/native KAISHI_NATIVE_RECEIPT=docs/verification/s109-native-compile.json python3 scripts/s101-native-compile.py
 ```
 
-[原生控制流前后对比](verification/s109-weather-return-native.json) · [浏览器返回](verification/s109-weather-return-browser.json) · [源码编译](verification/s109-native-compile.json) · [返回后的首页](images/s109/home-after-weather-return.png)。
+[原生控制流前后对比](PUBLICATION-PRIVACY.md) · [浏览器返回](PUBLICATION-PRIVACY.md) · [源码编译](PUBLICATION-PRIVACY.md) · [返回后的首页](PUBLICATION-PRIVACY.md)。
 
 下一包真机复测：从首页打开天气，分别用遥控返回和页面返回按钮退出，确认留在开视；重复10次，并测试网络不可用时返回。若仍回小米桌面，需要操作前后任务栈和日志来区分进程退出、任务恢复与固件行为，不能把本轮模拟检查当作该设备验收。

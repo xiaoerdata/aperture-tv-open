@@ -13,13 +13,13 @@ S115为标准版开发修改，随后由S116汇入[v45安装包](RELEASE-V45.md)
 - 浏览器：960×540/dpr4、1280×720、1920×1080、3840×2160/dpr2；摘要与时钟/家庭NAS面板无重叠，字体设计尺寸保持38/28，综艺向右进入天气并返回、向下翻屏隐藏摘要。离线不展示虚构温度，联网恢复；关闭天气时保留关闭状态。
 - 生产快照模型：13项合成读数检查，覆盖过期/未来时间、无效温度、旧观测和缓存时效。
 - 天气返回路径：25项JVM框架替身检查；固定天气提供方传输15项检查。
-- 全首页12组分辨率/密度回归通过，涵盖四屏翻页、常用应用图标、设置抽屉与相册；[收据](verification/s115-home-regression.json)。
+- 全首页12组分辨率/密度回归通过，涵盖四屏翻页、常用应用图标、设置抽屉与相册；[收据](PUBLICATION-PRIVACY.md)。
 - 原生源码定向编译126份、29项尺寸案例。没有构建APK，没有连接小米电视，没有执行本机兼容首页的实际网络、绘制或跨端流程。
 
 首轮浏览器初始化遇到新增变量与矢量图标函数重名，导致launcher启动中断；已改名并由完整首页初始化与遥控任务复测。天气传输旧测试引用被清理的artifacts/nas-classpath.txt；改为发现已有离线Gradle依赖，不恢复无用产物，不额外下载依赖。
 
-验证收据：[浏览器](verification/s115-home-weather-browser.json)、[快照](verification/s115-weather-snapshot.json)、[天气返回](verification/s115-weather-return-native.json)、[原生编译](verification/s115-native-compile.json)。截图为浏览器合成天气与应用状态，不是真实杭州预报或小米真机。
+验证收据：[浏览器](PUBLICATION-PRIVACY.md)、[快照](PUBLICATION-PRIVACY.md)、[天气返回](PUBLICATION-PRIVACY.md)、[原生编译](PUBLICATION-PRIVACY.md)。截图为浏览器合成天气与应用状态，不是真实杭州预报或小米真机。
 
-![首页天气：浏览器合成数据](images/s115-home-weather/home-weather.png)
+[首页天气：浏览器合成数据](PUBLICATION-PRIVACY.md)
 
-![已配置NAS面板：浏览器合成数据](images/s115-home-weather/home-weather-nas.png)
+[已配置NAS面板：浏览器合成数据](PUBLICATION-PRIVACY.md)

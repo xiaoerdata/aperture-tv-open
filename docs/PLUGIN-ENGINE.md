@@ -83,13 +83,13 @@ Android 构建固定 Chaquopy 16.1.0 与 Python 3.10（当前 target 3.10.15）�
 
 | 实际环境 | 标准版 | 爸妈版 |
 | --- | --- | --- |
-| API 26 / x86，JAR | [15 项通过](verification/s50-plugin-standard-jar-r6.json) | [15 项通过](verification/s50-plugin-parents-jar-r6.json) |
-| API 26 / x86，APK 内 CPython | [15 项通过](verification/s50-plugin-standard-python-r6.json) | [15 项通过](verification/s50-plugin-parents-python-r6.json) |
-| API 28 / x86，官方 WebView 66.0.3359.158，JavaScript | [15 项通过](verification/s50-plugin-standard-javascript-r6.json) | [15 项通过](verification/s50-plugin-parents-javascript-r6.json) |
+| API 26 / x86，JAR | [15 项通过](PUBLICATION-PRIVACY.md) | [15 项通过](PUBLICATION-PRIVACY.md) |
+| API 26 / x86，APK 内 CPython | [15 项通过](PUBLICATION-PRIVACY.md) | [15 项通过](PUBLICATION-PRIVACY.md) |
+| API 28 / x86，官方 WebView 66.0.3359.158，JavaScript | [15 项通过](PUBLICATION-PRIVACY.md) | [15 项通过](PUBLICATION-PRIVACY.md) |
 
-两版 JavaScript 回执同时记录了实际安装 APK 的 SHA-256，均与对应 r6 候选一致。测试没有预温 Python 或 JavaScript，也没有改变产品调用超时。标准版与爸妈版 JS 首次 `home` 分别用时 18,906 与 11,875 毫秒；这是无硬件加速开发模拟器的观测，不代表电视速度或流畅性。API 26 的 WebView 58 另验证了 [明确拒绝 JS 的分支](verification/s50-plugin-standard-old-webview-r6.json)，其中 `executed=false`，不能算作 JS 执行通过。
+两版 JavaScript 回执同时记录了实际安装 APK 的 SHA-256，均与对应 r6 候选一致。测试没有预温 Python 或 JavaScript，也没有改变产品调用超时。标准版与爸妈版 JS 首次 `home` 分别用时 18,906 与 11,875 毫秒；这是无硬件加速开发模拟器的观测，不代表电视速度或流畅性。API 26 的 WebView 58 另验证了 [明确拒绝 JS 的分支](PUBLICATION-PRIVACY.md)，其中 `executed=false`，不能算作 JS 执行通过。
 
-这些插件回执验证原生引擎与返回 JSON，均保留 `mediaPlayed=false`；不以播放地址返回成功代替媒体解码。它们也不代表全部 drpy 规则、第三方仓库、小米型号或 NAS 品牌已通过。模拟器启动、密钥路径修正与首次系统编译过程见 [API 28 环境记录](verification/s50-api28-development-issues.json)，测试报告元数据失败及修复见 [回执收集记录](verification/s50-plugin-report-metadata-issue.json)。小米真机、WorkBuddy 与实际来源仍需对应环境验收。
+这些插件回执验证原生引擎与返回 JSON，均保留 `mediaPlayed=false`；不以播放地址返回成功代替媒体解码。它们也不代表全部 drpy 规则、第三方仓库、小米型号或 NAS 品牌已通过。模拟器启动、密钥路径修正与首次系统编译过程见 [API 28 环境记录](PUBLICATION-PRIVACY.md)，测试报告元数据失败及修复见 [回执收集记录](PUBLICATION-PRIVACY.md)。小米真机、WorkBuddy 与实际来源仍需对应环境验收。
 
 ## 来源和许可
 

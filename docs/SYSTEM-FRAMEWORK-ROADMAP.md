@@ -87,4 +87,4 @@ NAS 继续作为核心：SMB 2/3、WebDAV、Jellyfin 等能力按现有实现与
 
 ## 本轮交付边界
 
-完成方向记录、一手资料比较、命名核查与路线。没有新增系统权限、常驻服务、固件、界面或 APK，也没有完成小米/WorkBuddy 现场验收。既有 Alpha、包名、签名和公开标签未改，本轮未推送。原文见 [P36–P38](process/PROMPTS-001.md)，传播底稿见 [第三十期](../media/DEVLOG-030.md)。
+完成方向记录、一手资料比较、命名核查与路线。没有新增系统权限、常驻服务、固件、界面或 APK，也没有完成小米/WorkBuddy 现场验收。既有 Alpha、包名、签名和公开标签未改，本轮未推送。原文见 [P36–P38](PUBLICATION-PRIVACY.md)，传播底稿见 [第三十期](PUBLICATION-PRIVACY.md)。

@@ -33,6 +33,6 @@
 
 另有121份原生源码编译及29项尺寸案例通过。这些检查不执行Android MediaPlayer、AndroidKeyStore或小米遥控器，没有把模型测试当成播放器实际跳转验收。临时文件与编译类自动清理，保留精简回执。
 
-[播放记忆回执](verification/s110-playback-memory.json) · [原生编译](verification/s110-native-compile.json) · [过程底稿](../media/DEVLOG-085.md)。本轮复用现有播放器菜单和记录，没有新增独立界面，也没有生成替代真机画面的假截图。
+[播放记忆回执](PUBLICATION-PRIVACY.md) · [原生编译](PUBLICATION-PRIVACY.md) · [过程底稿](PUBLICATION-PRIVACY.md)。本轮复用现有播放器菜单和记录，没有新增独立界面，也没有生成替代真机画面的假截图。
 
 下一包真机测试：选择非首条线路播放至中段，返回并重开；暂停后重新启动；改变线路顺序后重开；选另一集确认从头；看完再打开确认线路仍保留；直播选择第二条后切台再回来。NAS按现有同一路径重开验证进度。

@@ -30,4 +30,4 @@
 
 原生 120 份 Java 源码定向编译及 29 项尺寸案例通过，未进行 Gradle/APK 构建。没有连接小米电视，原生多选对话框、图片解码与跨手机网络上传仍需真机验证。
 
-[专项回执](verification/s108-home-updates.json) · [原生编译](verification/s108-native-compile.json) · [应用截图](images/s108/app-wall.png) · [屏保截图](images/s108/album-ambient.png)。截图使用合成应用与合成纯色照片，不是真机截图。
+[专项回执](PUBLICATION-PRIVACY.md) · [原生编译](PUBLICATION-PRIVACY.md) · [应用截图](PUBLICATION-PRIVACY.md) · [屏保截图](PUBLICATION-PRIVACY.md)。截图使用合成应用与合成纯色照片，不是真机截图。

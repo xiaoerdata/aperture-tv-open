@@ -4,9 +4,9 @@
 
 ## 本轮发现与修正
 
-1. 字体署名：实际 Aperture Song 字体与用于生成它的原字体均保留 Adobe 2017–2024 版权字段，源文件摘要与子集清单一致。原上游 OFL 文本快照的头部仍写 2017–2022；没有改写上游文本，THIRD_PARTY_NOTICES 现明确说明两者。字体的派生名称与 OFL 声明仍在实际 WOFF2 中。证据见 [字体检查](verification/s34-fonts.json)。
+1. 字体署名：实际 Aperture Song 字体与用于生成它的原字体均保留 Adobe 2017–2024 版权字段，源文件摘要与子集清单一致。原上游 OFL 文本快照的头部仍写 2017–2022；没有改写上游文本，THIRD_PARTY_NOTICES 现明确说明两者。字体的派生名称与 OFL 声明仍在实际 WOFF2 中。证据见 [字体检查](PUBLICATION-PRIVACY.md)。
 2. Pillow 11.1.0：安装包元数据和完整 LICENSE 均标为 MIT-CMU，已纠正文档中的 HPND。保留 [完整许可与组件声明](third-party/Pillow-11.1.0-LICENSE.txt)，未把第三方代码改标为项目 MIT。
-3. Node 锁文件：126 项依赖都有许可声明和完整性摘要，声明分布为 MIT 108、ISC 14、BSD-3-Clause 2、Apache-2.0 1、BSD-2-Clause 1。下载地址中 94 项指向 npmmirror、32 项指向 npmjs；指定 npm registry 参数不代表覆盖锁文件中所有 resolved 地址。原干净安装记录已补充这个区别。这里核对的是声明和锁定完整性，不代替逐项授权审阅。详见 [依赖清单](verification/s34-license-inventory.json)。
+3. Node 锁文件：126 项依赖都有许可声明和完整性摘要，声明分布为 MIT 108、ISC 14、BSD-3-Clause 2、Apache-2.0 1、BSD-2-Clause 1。下载地址中 94 项指向 npmmirror、32 项指向 npmjs；指定 npm registry 参数不代表覆盖锁文件中所有 resolved 地址。原干净安装记录已补充这个区别。这里核对的是声明和锁定完整性，不代替逐项授权审阅。详见 [依赖清单](PUBLICATION-PRIVACY.md)。
 
 ## 源码快照与 Git 历史
 

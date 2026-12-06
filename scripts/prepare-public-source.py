@@ -192,6 +192,7 @@ def main():
                         'derivation': {'readmeReplaced': True, 'publicInstallationIndex': True, 'historyIncluded': False,
                                        'privateDownloadLinksReplaced': rewritten}, 'files': entries}
         (source / 'SOURCE-MANIFEST.json').write_text(json.dumps(new_manifest, ensure_ascii=False, indent=2) + '\n')
+        subprocess.run(['python3', str(root / 'scripts/publication-privacy.py'), '--directory', str(source), '--receipt', str(artifacts / 'publication-final-source-gate.json')], check=True)
         archive_path = temp / 'public.tar.gz'
         with tarfile.open(archive_path, 'w:gz') as archive:
             archive.add(source, arcname='aperture-tv')

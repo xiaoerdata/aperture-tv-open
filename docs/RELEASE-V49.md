@@ -11,4 +11,4 @@
 
 保留V48直播、切线、年份评分排序、连续选集、播放缓冲与点播分段缓存、来源返回、配对码5分钟和设置长按加速。[实现与验证](NATIVE-HOME-ALBUM-S136.md)说明明确替身与浏览器测试范围；没有连接海信或小米真机，不能据此称黑屏已在用户设备验收。发布状态以[发行页](https://github.com/xiaoerdata/aperture-tv-open/releases/tag/v0.2.0-alpha.46)与完整下载校验为准。
 
-[WorkBuddy配置](WORKBUDDY-QUICKSTART-V48.md) · [过程记录](process/JOURNAL.md) · [传播底稿](../media/DEVLOG-097.md)
+[WorkBuddy配置](WORKBUDDY-QUICKSTART-V48.md) · [过程记录](PUBLICATION-PRIVACY.md) · [传播底稿](PUBLICATION-PRIVACY.md)

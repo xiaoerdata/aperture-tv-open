@@ -22,6 +22,6 @@ KAISHI_NATIVE_RECEIPT=docs/verification/s138-native-compile.json KAISHI_NATIVE_O
 
 实际`PlayerTimeline`在明确UI与Media替身下22项检查；Cinema/NAS的实际dispatch方法逐字提取，分别10/8项检查，覆盖按钮初始焦点、工具条显隐、默认左右松开提交、显式进入控件、返回、语音、选集列表与直播组优先级。另回归直播侧栏及既有播放意图控制。源码API编译和安装包验证独立记录。
 
-[左右键验证](verification/s138-player-keys.json) · [直播回归](verification/s123-live-controls.json) · [API编译](verification/s138-native-compile.json)
+[左右键验证](PUBLICATION-PRIVACY.md) · [直播回归](PUBLICATION-PRIVACY.md) · [API编译](PUBLICATION-PRIVACY.md)
 
 这些检查没有执行实体遥控器、Android焦点管理或解码器。V50同时保留[V49原生照片屏](NATIVE-HOME-ALBUM-S136.md)，海信照片实际显示仍待用户覆盖复测。界面样式未修改，无新增冒充真机的截图。

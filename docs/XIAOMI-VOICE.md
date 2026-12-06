@@ -45,7 +45,7 @@ WebView.onPause不会自动暂停JavaScript，定时器需pauseTimers；该调�
 
 依据：[Android音频焦点指南](https://developer.android.com/media/optimize/audio-focus)、[AudioFocusRequest.Builder](https://developer.android.com/reference/android/media/AudioFocusRequest.Builder)。这些是通用Android机制，不证明小米固件一定发送相同事件。外部直播/影视应用与家庭服务网页播放器不由这个原生NAS控制器接管，须分别验证。
 
-`node --test tests/playback-session.test.mjs`实际编译运行生产控制器，覆盖10组准备/播放中断、拒绝、同步/旧回调、窗口/Surface、主动暂停/继续、播放错误场景；音频驱动和播放器是合成端口，未执行Android AudioManager或MediaPlayer。报告见[本轮验证](verification/playback-focus.json)，可复现素材见[第十五期](../media/DEVLOG-015.md)。
+`node --test tests/playback-session.test.mjs`实际编译运行生产控制器，覆盖10组准备/播放中断、拒绝、同步/旧回调、窗口/Surface、主动暂停/继续、播放错误场景；音频驱动和播放器是合成端口，未执行Android AudioManager或MediaPlayer。报告见[本轮验证](PUBLICATION-PRIVACY.md)，可复现素材见[第十五期](PUBLICATION-PRIVACY.md)。
 
 真机补测：在准备影片和正常播放时分别唤醒小爱，观察窗口不失焦时是否也暂停；关闭助手后保持暂停，主动按播放才继续。再测声音忙/请求被拒、播完、断网、返回目录及另一影片，检查无旧声音和无意外续播。保留型号、固件、结果和错误文字即可，不录家庭语音、凭证或私人片库。
 

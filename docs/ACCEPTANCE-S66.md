@@ -5,7 +5,7 @@
 | 检查 | 证据 |
 | --- | --- |
 | 相对台标：重定向、缓存、内联TVBox、HTTP同意、坏图不丢频道 | [14项生产断言](../tests/java/CinemaLogoAddressTest.java)，先失败后修复；5组相关回归通过 |
-| 资源来源、文件摘要、403失败与图片替代方法 | [来源回执](verification/s66-public-resource-provenance.json) |
+| 资源来源、文件摘要、403失败与图片替代方法 | [来源回执](PUBLICATION-PRIVACY.md) |
 | 两版原生图片/播放/收藏/进度/重复导入 | 标准版首段18项诊断后修复直播，最终直播5项通过；爸妈版首段16项后资源服务退出，媒体续测8项通过。见下方范围说明 |
 | 两版发行签名、包名、版本、ABI、源码一致 | 两版构建/lint、发行证书、ARM32/64、品牌资源、76份对应class核对通过 |
 | 公开源码与下载回读；旧版本保留 | v24已公开；4份完整附件与1476个Git树blob摘要核对通过，旧9次发行/9个标签/36份附件保持不变 |
@@ -28,14 +28,14 @@
 
 ## 最终软件范围
 
-[软件清单](verification/s68-software-acceptance.json)、[标准版最终直播](verification/s68-native-standard-live-final6.json)、[爸妈版首段16项及资源服务中断](verification/s68-native-parents-attempt1.json)、[爸妈版媒体续测8项](verification/s68-native-parents-media-final.json)。两版设备base.apk已完整回读，与对应本地debug APK摘要一致；76份相关compiler class分别与ARM release相同。不是两版各23项的同一次全量通过，也未重跑旧v22完整80项。
+[软件清单](PUBLICATION-PRIVACY.md)、[标准版最终直播](PUBLICATION-PRIVACY.md)、[爸妈版首段16项及资源服务中断](PUBLICATION-PRIVACY.md)、[爸妈版媒体续测8项](PUBLICATION-PRIVACY.md)。两版设备base.apk已完整回读，与对应本地debug APK摘要一致；76份相关compiler class分别与ARM release相同。不是两版各23项的同一次全量通过，也未重跑旧v22完整80项。
 
 样例通过主机镜像提供；MP4只前移容器索引，编码音视频不变。真实MP4推进、左右松开跳转与暂停保持、同窗口更多、收藏/记录、四区直达、HLS和台标均有原生行为证据。原报告包、全部插件、原61项命中率和小米/小爱/米家/NAS/WorkBuddy不在这次样例结论中。
 
 截图采集与功能分开记录：部分早期尝试因UiAutomation、资源服务生命周期或短暂控件查找时序而失败，原回执保留。最终媒体续测的ADB图片成功且无captureErrors；采集前由测试驱动暂停，之后显式恢复。
 
-![标准版：左侧选节目，右侧直播画面](images/s68-native-standard-live.png)
-![爸妈版：直接打开影片信息](images/s68-native-parents-section.png)
+[标准版：左侧选节目，右侧直播画面](PUBLICATION-PRIVACY.md)
+[爸妈版：直接打开影片信息](PUBLICATION-PRIVACY.md)
 
 本地可复现：先在一次性API28 x86 debug模拟器准备APK，运行 `python3 scripts/fetch-public-media.py`（可选开发依赖OpenCV）及 `node scripts/public-media-fixture.mjs`，记录输出base；用 `scripts/build-revision-emulator-tests.py --edition parents --suite public` 或 `--suite publicmedia` 构建独立驱动，再通过 `adb shell am instrument -w -e fixture <base> <instrumentation>` 运行。驱动仅接受模拟器debug包，会重置该测试应用配置，拒绝真实小米与release包；不混入发行APK。
 
@@ -45,4 +45,4 @@
 
 ## 发布回读
 
-v24 / alpha.21已公开，见[发行回执](verification/public-alpha-v24.json)与[下载](https://github.com/xiaoerdata/aperture-tv-open/releases/tag/v0.2.0-alpha.21)。源码固定于 `0442ef75c844c20365dfafc57f8e5eb0b2dd7aeb`。两版APK、testing-manifest与SHA256SUMS完整匿名下载核对一致；匿名Git标签及1476个递归blob摘要匹配审阅冻结源，未将此称为完整GitHub源码归档下载。旧9次发行、9个标签与36份附件的标识及摘要元数据不变。发布回执追加主分支，不修改冻结标签或附件。
+v24 / alpha.21已公开，见[发行回执](PUBLICATION-PRIVACY.md)与[下载](https://github.com/xiaoerdata/aperture-tv-open/releases/tag/v0.2.0-alpha.21)。源码固定于 `0442ef75c844c20365dfafc57f8e5eb0b2dd7aeb`。两版APK、testing-manifest与SHA256SUMS完整匿名下载核对一致；匿名Git标签及1476个递归blob摘要匹配审阅冻结源，未将此称为完整GitHub源码归档下载。旧9次发行、9个标签与36份附件的标识及摘要元数据不变。发布回执追加主分支，不修改冻结标签或附件。

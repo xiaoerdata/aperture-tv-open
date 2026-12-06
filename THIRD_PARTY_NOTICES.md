@@ -58,7 +58,7 @@ CC0: https://creativecommons.org/publicdomain/zero/1.0/ . Japan option is labell
 
 哔哩哔哩、腾讯视频、爱奇艺、优酷、芒果TV、咪咕、Netflix、Apple TV、YouTube、Disney+、Plex、Kodi及对应标志属于各自权利人。目录只用于识别本机应用/提供建议，不表示合作、官方认证或内容订阅授权。S49仅从已安装软件读取图标并使用文字占位；S52已移除文字占位，改用下列随包品牌素材。
 
-暮色湖面、玻璃档案和玻璃燕子由内置imagegen工具按项目提示词生成，见[原图与提示词](design-assets/s49/README.md)。它们不是CC0摄影，不冒用现有四张风景摄影的署名。项目LICENSE适用于项目可授权部分，不作排他版权保证。
+暮色湖面、玻璃档案和玻璃燕子由内置imagegen工具按项目提示词生成，见[原图与提示词](docs/PUBLICATION-PRIVACY.md)。它们不是CC0摄影，不冒用现有四张风景摄影的署名。项目LICENSE适用于项目可授权部分，不作排他版权保证。
 
 ## S50 · 影视插件运行时
 
@@ -78,7 +78,7 @@ Ajv 8.17.1 与 ajv-formats 3.0.1 均为MIT许可，作为开发与资源包制�
 
 ## S52 · 应用品牌图标
 
-随包的12项品牌图片来自应用官网、官方CDN、官方源码仓库，或经过发布者名称核对的官方App Store页面。文件保持下载原字节，没有重绘、改色或生成仿制商标。完整出处、下载时间、尺寸和SHA-256见[素材清单](design-assets/app-logos/manifest.json)，选用说明见[品牌素材说明](design-assets/app-logos/README.md)。
+随包的12项品牌图片来自应用官网、官方CDN、官方源码仓库，或经过发布者名称核对的官方App Store页面。文件保持下载原字节，没有重绘、改色或生成仿制商标。完整出处、下载时间、尺寸和SHA-256见[素材清单](design-assets/app-logos/manifest.json)，选用说明见[品牌素材说明](docs/PUBLICATION-PRIVACY.md)。
 
 这些品牌图片与商标属于各自权利人，**不适用本项目MIT许可证**，也不因其可公开下载而转为公共领域。仅用于识别应用和展示安装建议，不表示合作、认可、官方分发身份或内容授权。再分发及其他使用应遵循对应权利人的品牌政策；本项目不授予第三方商标权。
 
@@ -87,11 +87,11 @@ Ajv 8.17.1 与 ajv-formats 3.0.1 均为MIT许可，作为开发与资源包制�
 
 ## S53 · 开视新标识
 
-应用图标使用内置生图工具按项目提示词生成，原图、提示词和派生尺寸在[素材记录](design-assets/s53/README.md)。应用图标不含生成文字，TV横幅中的“开视/爸妈版”为Noto Sans CJK排版栅格，不新增字体文件。可授权部分沿用项目MIT；不声明第三方认证或排他商标权。
+应用图标使用内置生图工具按项目提示词生成，原图、提示词和派生尺寸在[素材记录](docs/PUBLICATION-PRIVACY.md)。应用图标不含生成文字，TV横幅中的“开视/爸妈版”为Noto Sans CJK排版栅格，不新增字体文件。可授权部分沿用项目MIT；不声明第三方认证或排他商标权。
 
 ## S56 · 影视资料与署名
 
-TVmaze资料采用其API说明的CC BY-SA条件，保留来源与归属；TMDB资料/图片遵循其API条款，非本项目MIT。项目不自带共享凭证，不宣称TMDB认可或认证。署名区使用[官方批准Logo](https://www.themoviedb.org/about/logos-attribution)原SVG及按比例栅格化PNG，来源与摘要见[素材清单](design-assets/s56/manifest.json)，未生成或重绘商标。声明：This product uses the TMDB API but is not endorsed or certified by TMDB.
+TVmaze资料采用其API说明的CC BY-SA条件，保留来源与归属；TMDB资料/图片遵循其API条款，非本项目MIT。项目不自带共享凭证，不宣称TMDB认可或认证。署名区使用[官方批准Logo](https://www.themoviedb.org/about/logos-attribution)原SVG及按比例栅格化PNG，来源与摘要见[素材清单](docs/PUBLICATION-PRIVACY.md)，未生成或重绘商标。声明：This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 两张生图仅用于设计探索，未打入APK；实际测试图像复用项目既有风景素材及其原有出处。没有增加授权电影或预置影视来源。元数据解析、UI与缓存为独立实现，没有复制Box、Kodi或Jellyfin的代码。
 

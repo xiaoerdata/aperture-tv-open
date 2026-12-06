@@ -2,7 +2,7 @@
 
 本轮授权：P63“直接进入下一轮修复并验证（推荐）”。S60完成本地源码修复和软件验证，随后进入S61的v21 / 0.2.0-alpha.18候选准备。既有v20公开包不含本轮修改，旧发行附件不变；最终公开状态以下载索引与发布回读为准。
 
-输入为用户提供的两份 PDF，原始文件及其中的小米电视截图不打包、不转为项目自测证明。[输入摘要](verification/s60-report-inputs.json)保留文件名与SHA-256。报告机型为 MiTV_MTSU0；报告的实际资源包尚未取得。
+输入为用户提供的两份 PDF，原始文件及其中的小米电视截图不打包、不转为项目自测证明。[输入摘要](PUBLICATION-PRIVACY.md)保留文件名与SHA-256。报告机型为 MiTV_MTSU0；报告的实际资源包尚未取得。
 
 ## 逐项处理
 
@@ -48,7 +48,7 @@ node scripts/browser-s60-home-qa.mjs
 node scripts/browser-s60-cinema-qa.mjs
 ```
 
-[首页浏览器回执](verification/s60-home-browser.json)、[影院浏览器回执](verification/s60-cinema-browser.json)、[汇总与源码摘要](verification/s60-summary.json)。截图使用合成影视/应用记录，素材不是实际节目海报，不能替代原生或真机证据。全套Node测试105项：102通过、3项缺Samba环境跳过。历史回执文件在重跑前备份，重跑结果另存私有artifacts，不覆盖历史版本结论。
+[首页浏览器回执](PUBLICATION-PRIVACY.md)、[影院浏览器回执](PUBLICATION-PRIVACY.md)、[汇总与源码摘要](PUBLICATION-PRIVACY.md)。截图使用合成影视/应用记录，素材不是实际节目海报，不能替代原生或真机证据。全套Node测试105项：102通过、3项缺Samba环境跳过。历史回执文件在重跑前备份，重跑结果另存私有artifacts，不覆盖历史版本结论。
 
 ## 原生运行阻碍与复测
 

@@ -18,9 +18,9 @@
 
 ## 本地证据
 
-- [浏览器检查](verification/s101-home-browser.json)：960×540（DPR 1/2）、1280×720（DPR 1.5）、1920×1080（DPR 1/2）、3840×2160，以及原生/CSS 视口不一致模拟；检查按钮比例、图标容器、四屏双向翻屏、自动轮播、后台停止、空相册、确认键发出管理意图、右侧菜单与滚动末项。相册管理另检查 13 张合成照片的布局和方向键。
-- [Java 编译与尺寸检查](verification/s101-native-compile.json)：107 个实际 Android 源文件定向 javac 编译；14 组窗口/密度值及紧凑控件边界检查。只替代生成的 BuildConfig 常量，未构建 APK；编译不能证明原生 View 的焦点、布局、生命周期或真实上传链已经在设备通过。
-- 实际 Chromium 截图：[首页](images/s101-home/home.png)、[右侧设置](images/s101-home/settings.png)、[第三屏相册](images/s101-home/album.png)、[相册管理](images/s101-home/album-settings.png)。应用安装状态和相册照片为合成测试内容，天气请求被隔离，不是真实家庭数据或真机截图。
+- [浏览器检查](PUBLICATION-PRIVACY.md)：960×540（DPR 1/2）、1280×720（DPR 1.5）、1920×1080（DPR 1/2）、3840×2160，以及原生/CSS 视口不一致模拟；检查按钮比例、图标容器、四屏双向翻屏、自动轮播、后台停止、空相册、确认键发出管理意图、右侧菜单与滚动末项。相册管理另检查 13 张合成照片的布局和方向键。
+- [Java 编译与尺寸检查](PUBLICATION-PRIVACY.md)：107 个实际 Android 源文件定向 javac 编译；14 组窗口/密度值及紧凑控件边界检查。只替代生成的 BuildConfig 常量，未构建 APK；编译不能证明原生 View 的焦点、布局、生命周期或真实上传链已经在设备通过。
+- 实际 Chromium 截图：[首页](PUBLICATION-PRIVACY.md)、[右侧设置](PUBLICATION-PRIVACY.md)、[第三屏相册](PUBLICATION-PRIVACY.md)、[相册管理](PUBLICATION-PRIVACY.md)。应用安装状态和相册照片为合成测试内容，天气请求被隔离，不是真实家庭数据或真机截图。
 
 复现命令：
 

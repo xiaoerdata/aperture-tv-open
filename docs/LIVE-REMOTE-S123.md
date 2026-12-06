@@ -56,35 +56,35 @@ CHROMIUM_PATH=/opt/google/chrome/chrome node scripts/s125-episode-sort-preview.m
 - 11项同名、上下期、全半角/空白、歧义与进度保留检查；已有36项磁盘重开、线路重排、旧记录与直播线路记忆回归通过。
 - 131份生产Java源码编译及29项尺寸检查通过；两版正式构建与包核验单独记录在V48候选收据。
 
-[侧栏及线路](verification/s123-live-controls.json) · [原生编译](verification/s129-native-compile.json) · [选集追加](verification/s125-episode-append.json) · [排序](verification/s126-year-score-sort.json) · [切线及进度](verification/s127-line-match.json)
+[侧栏及线路](PUBLICATION-PRIVACY.md) · [原生编译](PUBLICATION-PRIVACY.md) · [选集追加](PUBLICATION-PRIVACY.md) · [排序](PUBLICATION-PRIVACY.md) · [切线及进度](PUBLICATION-PRIVACY.md)
 
 所有夹具使用合成频道/影片与example.invalid地址，没有真实资源站、Android解码或小米真机遥控验收。以下画面是浏览器绘制的布局示意，并非Android截图或电视实拍：
 
-![直播一级控制条布局示意](images/s123-live-controls/toolbar-1920.png)
-![选集向下追加示意](images/s125-episodes-sort/episodes-1920.png)
-![年份优先排序示意](images/s125-episodes-sort/year-score-1920.png)
+[直播一级控制条布局示意](PUBLICATION-PRIVACY.md)
+[选集向下追加示意](PUBLICATION-PRIVACY.md)
+[年份优先排序示意](PUBLICATION-PRIVACY.md)
 
-首次预览默认浏览器路径失效，改用已有Chrome执行，未下载额外浏览器；一项包核验最初错误匹配了无关节目单的“下一组”，已拦截未上传候选并收窄到选集类。中途收到补充需求的本地候选均被替代，最终统一重建，不发布半份需求。过程见[日志](process/JOURNAL.md)，传播编辑稿见[第96期](../media/DEVLOG-096.md)。
+首次预览默认浏览器路径失效，改用已有Chrome执行，未下载额外浏览器；一项包核验最初错误匹配了无关节目单的“下一组”，已拦截未上传候选并收窄到选集类。中途收到补充需求的本地候选均被替代，最终统一重建，不发布半份需求。过程见[日志](PUBLICATION-PRIVACY.md)，传播编辑稿见[第96期](PUBLICATION-PRIVACY.md)。
 
 
 ## 播放缓冲与缓存
 
 网络播放使用Media3 1.6.1与OkHttp。点播前向25—60秒、起播2秒、再次缓冲5秒；直播8—20秒、起播1.5秒、再次缓冲3秒。目标内存按堆预算控制；点播磁盘LRU最高128 MiB，剩余空间低于64 MiB绕过。直播不落盘，NAS仍走既有本地协议与系统播放器。缓存key按地址与凭证请求头隔离；每个媒体请求/跳转重新验证HTTP策略，跨域剥除认证、Cookie及私有请求头。现有PlaybackSession继续管理音频焦点，Media3不另行接管。格式/解码失败可回退系统播放器，保留进度和已撤销的播放意图。
 
-[44项策略与真实本机HTTP/Range/跳转检查](verification/s129-stream.json)通过，不包含Android解码或SimpleCache真实播放；不声称已量化提升播放流畅度。
+[44项策略与真实本机HTTP/Range/跳转检查](PUBLICATION-PRIVACY.md)通过，不包含Android解码或SimpleCache真实播放；不声称已量化提升播放流畅度。
 
 ## 来源返回、首页相册和屏保退出
 
-[来源返回](verification/s130-source-return.json)运行实际提取的任务取消方法，10项调度检查通过。返回先取消请求和世代，回到片单、详情或原内容，旧成功/错误/插件回调不能重开输入。
+[来源返回](PUBLICATION-PRIVACY.md)运行实际提取的任务取消方法，10项调度检查通过。返回先取消请求和世代，回到片单、详情或原内容，旧成功/错误/插件回调不能重开输入。
 
 首页相册将首张图直接设为不透明，不依赖新图淡入动画完成；前台每5秒读取照片索引，相同索引不重复解码，有上传/删除才刷新。原生控件失焦时解除图片引用，不回收已交给ImageView的位图，避免OEM渲染线程残留引用；未提交的过期解码仍可回收。网页相册先绑定load/error再设置地址，验证naturalWidth，失败保留已有照片，不把透明的失败帧换到前台。停止依赖will-change建立图片图层。
 
-[10项原生相册逻辑](verification/s131-album-native.json)使用停滞动画和存储/UI替身；[完整首页浏览器检查](verification/s131-album-browser.json)用合成图测试960/1920/3840视口、上传后轮询可见、失败保留和删除最后照片。画面不是海信或小米实拍；海信报告的具体硬件根因尚无日志，不能称为真机已修复。
+[10项原生相册逻辑](PUBLICATION-PRIVACY.md)使用停滞动画和存储/UI替身；[完整首页浏览器检查](PUBLICATION-PRIVACY.md)用合成图测试960/1920/3840视口、上传后轮询可见、失败保留和删除最后照片。画面不是海信或小米实拍；海信报告的具体硬件根因尚无日志，不能称为真机已修复。
 
-屏保设置与天气子页的返回统一走原生目的地，不等待JS；退出前封闭网页回调与天气活动，后续失焦/暂停不再evaluate。仍在预览子页的异步返回设600ms兜底。异常任务根恢复应用首页。[29项生命周期检查](verification/s132-screensaver-return.json)使用明确JVM框架替身，包括正常返回、任务根、重复按键、迟到回调与渲染器退出。没有用户设备崩溃日志，实际闪退定因和恢复仍待真机复测。
-
-
-局域网控制配对码窗口为5分钟，LocalControlSession与HTTPS监听定时共用常量；电视文案与安装说明同步。13项边界测试见[配对验证](verification/s133-pair-window.json)，只运行会话逻辑与源码定时接线检查，非真实局域网配对验收。
+屏保设置与天气子页的返回统一走原生目的地，不等待JS；退出前封闭网页回调与天气活动，后续失焦/暂停不再evaluate。仍在预览子页的异步返回设600ms兜底。异常任务根恢复应用首页。[29项生命周期检查](PUBLICATION-PRIVACY.md)使用明确JVM框架替身，包括正常返回、任务根、重复按键、迟到回调与渲染器退出。没有用户设备崩溃日志，实际闪退定因和恢复仍待真机复测。
 
 
-设置菜单增加长按向下两级加速，原生依据repeat与按住时间，网页传递同样元数据；短按及确认不加速。验证见[设置加速](verification/s135-settings-scroll.json)。
+局域网控制配对码窗口为5分钟，LocalControlSession与HTTPS监听定时共用常量；电视文案与安装说明同步。13项边界测试见[配对验证](PUBLICATION-PRIVACY.md)，只运行会话逻辑与源码定时接线检查，非真实局域网配对验收。
+
+
+设置菜单增加长按向下两级加速，原生依据repeat与按住时间，网页传递同样元数据；短按及确认不加速。验证见[设置加速](PUBLICATION-PRIVACY.md)。

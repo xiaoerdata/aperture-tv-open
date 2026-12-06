@@ -34,17 +34,17 @@
 
 ## 验证
 
-- [确定性时钟检查](verification/s94-recovery-unit.json)：26项deadline检查，加9项生产DisplayLifecycle/deadline模块组合焦点检查；原有4组首页路由检查通过。模块组合检查不执行Android Activity适配层。
-- [先前输入的Activity故障注入](verification/s94-recovery-native.json)：绑定旧输入5cd654，Android28自有隔离模拟器48项。运行真实MainActivity/GalleryActivity和原生组件，WebView回调由受控测试替身注入，首页选择门槛在测试子类中设为90；不是实际WebView90、不是实际杀renderer或小米真机。
-- [脱敏日志](verification/s94-diagnostics-log.json)：检查日志字段白名单与合成敏感字符串不出现；纯本机记录。
-- [本地升级状态](verification/s94-upgrade.json)：**未取得通过结果**。初始数据盘未进入框架就绪；后改只读运行overlay，在其中移除旧开发fixture后，框架仍未稳定就绪。按协调更新停止环境等待和重建，保留失败，不改真实设备。原测试磁盘大小/mtime核对未变。云端将用自身既有debug证书独立做升级验证。
-- [最终候选验证边界](verification/s94-validation-scope.json)：焦点修复新增3项Activity注入用例已编译、未执行；[javac回执](verification/s94-focus-probe-compile.json)记录重名变量修复后的实际exit0，首次失败日志保留；最终输入的完整矩阵、API30/WebView90和升级均待云测。
+- [确定性时钟检查](PUBLICATION-PRIVACY.md)：26项deadline检查，加9项生产DisplayLifecycle/deadline模块组合焦点检查；原有4组首页路由检查通过。模块组合检查不执行Android Activity适配层。
+- [先前输入的Activity故障注入](PUBLICATION-PRIVACY.md)：绑定旧输入5cd654，Android28自有隔离模拟器48项。运行真实MainActivity/GalleryActivity和原生组件，WebView回调由受控测试替身注入，首页选择门槛在测试子类中设为90；不是实际WebView90、不是实际杀renderer或小米真机。
+- [脱敏日志](PUBLICATION-PRIVACY.md)：检查日志字段白名单与合成敏感字符串不出现；纯本机记录。
+- [本地升级状态](PUBLICATION-PRIVACY.md)：**未取得通过结果**。初始数据盘未进入框架就绪；后改只读运行overlay，在其中移除旧开发fixture后，框架仍未稳定就绪。按协调更新停止环境等待和重建，保留失败，不改真实设备。原测试磁盘大小/mtime核对未变。云端将用自身既有debug证书独立做升级验证。
+- [最终候选验证边界](PUBLICATION-PRIVACY.md)：焦点修复新增3项Activity注入用例已编译、未执行；[javac回执](PUBLICATION-PRIVACY.md)记录重名变量修复后的实际exit0，首次失败日志保留；最终输入的完整矩阵、API30/WebView90和升级均待云测。
 
-![原生加载提示，Android28故障探针，非真机](images/s94-home-loading.png)
+[原生加载提示，Android28故障探针，非真机](PUBLICATION-PRIVACY.md)
 
-![相册受控失败，Android28故障探针，非实际相册崩溃](images/s94-gallery-error.png)
+[相册受控失败，Android28故障探针，非实际相册崩溃](PUBLICATION-PRIVACY.md)
 
-![诊断长文本遥控聚焦，Android28故障探针](images/s94-diagnostics.png)
+[诊断长文本遥控聚焦，Android28故障探针](PUBLICATION-PRIVACY.md)
 
 ## 候选与复建
 

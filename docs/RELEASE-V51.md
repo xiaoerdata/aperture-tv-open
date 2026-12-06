@@ -9,6 +9,6 @@
 - [标准版APK](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.48/kaishi-v51-standard-arm.apk) · [校验](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.48/SHA256SUMS) · [测试清单](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.48/testing-manifest.json)
 - [爸妈版APK](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.48/kaishi-v51-parents-arm.apk) · [校验](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.48/SHA256SUMS-parents) · [测试清单](https://github.com/xiaoerdata/aperture-tv-open/releases/download/v0.2.0-alpha.48/parents-testing-manifest.json)
 
-[实现与验证](PLAYBACK-BACK-S140.md) · [播放左右键](PLAYER-KEYS-S138.md) · [WorkBuddy](WORKBUDDY-QUICKSTART-V48.md) · [开发日志](process/JOURNAL.md) · [素材底稿](../media/DEVLOG-099.md)
+[实现与验证](PLAYBACK-BACK-S140.md) · [播放左右键](PLAYER-KEYS-S138.md) · [WorkBuddy](WORKBUDDY-QUICKSTART-V48.md) · [开发日志](PUBLICATION-PRIVACY.md) · [素材底稿](PUBLICATION-PRIVACY.md)
 
 本地生产代码提取、JVM协作者、API编译与两版APK验证分别记录；没有实体电视验收，来源断网检查也不是Android真实网络或解码测试。正式发布、公开下载和源码一致性以发行页及回读记录为准。

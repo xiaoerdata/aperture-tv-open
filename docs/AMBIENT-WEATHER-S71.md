@@ -1,6 +1,6 @@
 # S71 · 星河屏保与天气
 
-本页记录S71本地开发结果；后续S72将这些功能纳入v27 / alpha.24，打包与公开状态以[发行记录](RELEASE-S72.md)和[下载索引](DOWNLOADS.md)为准。v26 / alpha.23不含本页新增功能。仅面向小米电视，Android 8+。原始需求见[P71](process/PROMPTS-001.md#p71--屏保与天气)。
+本页记录S71本地开发结果；后续S72将这些功能纳入v27 / alpha.24，打包与公开状态以[发行记录](RELEASE-S72.md)和[下载索引](DOWNLOADS.md)为准。v26 / alpha.23不含本页新增功能。仅面向小米电视，Android 8+。原始需求见[P71](PUBLICATION-PRIVACY.md)。
 
 ## 使用
 
@@ -30,7 +30,7 @@ IP定位缓存6小时，预报/搜索缓存10分钟；页面前台每30分钟尝
 
 当前使用无密钥的公开API。Open-Meteo[价格与条款说明](https://open-meteo.com/en/pricing)将免费API限于非商业用途，公开页列出10000次/日且无可用性保证；数据CC BY授权与API访问条件是不同事项。商业集成须采用合适的API计划或替换提供方。IPWHOIS[文档](https://ipwhois.io/documentation)列出免费端点1000次/日/客户端IP，额度以提供方最新条款为准。没有将第三方API许可改标为项目MIT。
 
-开发机实查三个接口成功，预报返回168小时/7天并含昼夜字段，见[接口回执](verification/s71-provider.json)。中国大陆各运营商、电视证书/WebView与提供方可用性未实机验证。定位/查询失败可手选城市后重试，网络不可达仍需要恢复连接，不宣称国内服务保证。
+开发机实查三个接口成功，预报返回168小时/7天并含昼夜字段，见[接口回执](PUBLICATION-PRIVACY.md)。中国大陆各运营商、电视证书/WebView与提供方可用性未实机验证。定位/查询失败可手选城市后重试，网络不可达仍需要恢复连接，不宣称国内服务保证。
 
 ## 实现与验证
 
@@ -38,9 +38,9 @@ IP定位缓存6小时，预报/搜索缓存10分钟；页面前台每30分钟尝
 
 Android新增可选DreamService（受`BIND_DREAM_SERVICE`保护）及非导出的独立页面Activity。没有申请麦克风、Root或系统设置写权限。小米固件是否允许选择、定时启动及语音唤醒，仍须真机验收；首页空闲屏保不依赖系统Dream开关。
 
-- [浏览器13组任务](verification/s71-browser.json)：两版、960/1280/1920/3840布局、24h/7d、城市持久化、唤醒重复键、实际空闲计时、后台停止、断网、独立页返回与动态Canvas。
+- [浏览器13组任务](PUBLICATION-PRIVACY.md)：两版、960/1280/1920/3840布局、24h/7d、城市持久化、唤醒重复键、实际空闲计时、后台停止、断网、独立页返回与动态Canvas。
 - 5组Node/JVM测试通过，含15项生产Java传输断言；两版Android 35 API定向编译和已有原生兼容策略检查通过。
-- [源码绑定及边界](verification/s71-summary.json)。未构建APK、未运行小米真机或Dream服务，没有推送或发布。
+- [源码绑定及边界](PUBLICATION-PRIVACY.md)。未构建APK、未运行小米真机或Dream服务，没有推送或发布。
 
 复现（本机需已有浏览器、JDK、Android API及依赖路径）：
 
@@ -52,10 +52,10 @@ node scripts/check-native-compat.mjs
 
 截图为实际浏览器页面，**天气是合成测试数据，不是真机或实时气象实况**：
 
-![星河屏保](images/s71-saver-galaxy.png)
-![标准首页天气](images/s71-home-weather.png)
-![爸妈版天气](images/s71-parents-weather.png)
-![24小时预报](images/s71-weather-24h.png)
-![未来7天](images/s71-weather-7d.png)
+[星河屏保](PUBLICATION-PRIVACY.md)
+[标准首页天气](PUBLICATION-PRIVACY.md)
+[爸妈版天气](PUBLICATION-PRIVACY.md)
+[24小时预报](PUBLICATION-PRIVACY.md)
+[未来7天](PUBLICATION-PRIVACY.md)
 
-流光与手机回退：[流光](images/s71-saver-flow.png)、[手机](images/s71-weather-mobile.png)。记录与传播底稿见[日志](process/JOURNAL.md#s71--星河屏保与天气)、[第52期](../media/DEVLOG-052.md)。
+流光与手机回退：[流光](PUBLICATION-PRIVACY.md)、[手机](PUBLICATION-PRIVACY.md)。记录与传播底稿见[日志](PUBLICATION-PRIVACY.md)、[第52期](PUBLICATION-PRIVACY.md)。
