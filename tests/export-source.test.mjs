@@ -16,7 +16,7 @@ async function fixture(t){
  await writeFile(join(root,'design-assets','fixture-license.txt'),'Synthetic asset provenance fixture\n');
  await writeFile(join(root,'scripts','publication-privacy.py'),await readFile(gate));
  await mkdir(join(root,'docs','images'),{recursive:true});await writeFile(join(root,'docs','images','private.txt'),'synthetic raw evidence');
- await writeFile(join(root,'artifacts','policy.json'),JSON.stringify({approvedPublicHosts:[],blockedLiterals:[],approvedBinarySha256:{},reviewedFixtureSha256:{'scripts/publication-privacy.py':(await import('node:crypto')).createHash('sha256').update(await readFile(gate)).digest('hex')},reviewedFixtureRules:{'scripts/publication-privacy.py':['developer-path']}}),{mode:0o600});
+ await writeFile(join(root,'artifacts','policy.json'),JSON.stringify({approvedPublicHosts:[],infrastructureInventoryComplete:true,blockedLiterals:['private-fixture.invalid'],approvedBinarySha256:{},reviewedFixtureSha256:{'scripts/publication-privacy.py':(await import('node:crypto')).createHash('sha256').update(await readFile(gate)).digest('hex')},reviewedFixtureRules:{'scripts/publication-privacy.py':['developer-path']}}),{mode:0o600});
  await writeFile(join(root,'package.json'),JSON.stringify({version:'0.0.0-fixture'}));
  return root;
 }

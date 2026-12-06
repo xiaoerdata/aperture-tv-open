@@ -2,7 +2,7 @@
 
 公开仓库仅用于分发可构建源码、用户说明及经审查的素材。原始提示词、开发流水、测试日志、设备截图、签名及发布工作目录仅保留在私有开发档案；不得直接复制到公开分支。历史公开标签或缓存不因当前文件移除而消失。
 
-发布前，在可信维护环境创建仅维护者可读的 `publication-privacy.json`（权限0600），通过 `KAISHI_PUBLICATION_POLICY` 指向该文件。内容包括 `approvedPublicHosts`（逐个批准的第三方公开服务域名）、`blockedLiterals`（全部开发/生产服务器域名、IP、内部主机名及其他私有标识）、`approvedBinarySha256`（逐文件核验的图片、字体、媒体、APK摘要），以及必要的 `reviewedFixtureSha256`、`reviewedFixtureRules`（逐文件摘要绑定的合成测试误报）。禁止把该政策文件、真实值或详细扫描结果上传。缺失或不合格政策、未知域名、未审核文件均停止发布。
+发布前，在可信维护环境创建仅维护者可读的 `publication-privacy.json`（权限0600），通过 `KAISHI_PUBLICATION_POLICY` 指向该文件。内容包括 `infrastructureInventoryComplete`（维护者确认完整基础设施清单后才设为 `true`）、`approvedPublicHosts`（逐个批准的第三方公开服务域名）、`blockedLiterals`（全部开发/生产服务器域名、IP、内部主机名及其他私有标识）、`approvedBinarySha256`（逐文件核验的图片、字体、媒体、APK摘要），以及必要的 `reviewedFixtureSha256`、`reviewedFixtureRules`（逐文件摘要绑定的合成测试误报）。禁止把该政策文件、真实值或详细扫描结果上传。缺失或不合格政策、未确认完整的基础设施清单、未知域名、未审核文件均停止发布。`--audit-only` 仅用于只读库存审计，不产生可发布的通过证明。
 
 在完整待公开目录及双版候选安装包上运行：
 

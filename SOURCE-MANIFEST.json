@@ -50,7 +50,7 @@
     "postReleaseReceiptFor": "27f8c1edee415f5bd341211a2813df68af21ff7e",
     "publicParent": "27f8c1edee415f5bd341211a2813df68af21ff7e",
     "candidateParent": "8e2dbb605b0ad3beb26e312fe4d9ed2dc722f291",
-    "privacyMaintenanceParent": "0293a06a82150370645e5571e22a2582e7441a31",
+    "privacyMaintenanceParent": "3c1caf1ff1918a56a35b25cf324b86f4a3879ab4",
     "rawProcessEvidenceExcluded": true
   },
   "files": [
@@ -1406,8 +1406,8 @@
     },
     {
       "path": "docs/PUBLICATION-PRIVACY.md",
-      "bytes": 2142,
-      "sha256": "117a9cc3d0f6c30908a963b2c4da6d0d1881bda9a8b2a651f06aa4d3686f60a7"
+      "bytes": 2362,
+      "sha256": "be2e9592ff5a97cf6c4ad7f9ee5f9e2bf6687b4eb6003e366e199c640c5bbaf7"
     },
     {
       "path": "docs/QUICKSTART.md",
@@ -2761,8 +2761,8 @@
     },
     {
       "path": "scripts/publication-privacy.py",
-      "bytes": 8403,
-      "sha256": "e8af930f07b4cb6341b3cb841705381f8a0a9ccef08d2ca0efe6022afe087442"
+      "bytes": 9438,
+      "sha256": "61e4e6810f135bf03e5eda29003cdf4b2fa3cdcc0c332764cdba6b16dbdbbbaf"
     },
     {
       "path": "scripts/render-media.mjs",
@@ -3691,8 +3691,8 @@
     },
     {
       "path": "tests/export-source.test.mjs",
-      "bytes": 3797,
-      "sha256": "daaf6c805c7e7a524d6dfb0f9b266b172a435f157d7167b0f4757b8b0e7afd6d"
+      "bytes": 3859,
+      "sha256": "7d3e7c357bc9717645f7466a9c004b1f514daa5cd966b42c03c9951d4f9ff4d5"
     },
     {
       "path": "tests/feedback-v17.test.mjs",

@@ -7,7 +7,7 @@ import argparse, hashlib, io, ipaddress, json, os, re, sys, zipfile
 
 # Keep raw evidence, signer helpers and internal release orchestration on the maintainer machine.
 PRIVATE_PREFIXES=('docs/images/','docs/verification/','media/','private-preview/','artifacts/','integrations/','design-assets/s')
-PRIVATE_NAMES={'docs/process/JOURNAL.md','docs/process/PROMPTS-001.md','android/local.properties'}
+PRIVATE_NAMES={'docs/process/JOURNAL.md','docs/process/PROMPTS-001.md','android/local.properties','publication-privacy.json'}
 PRIVATE_COMPONENTS={'.git','.data','.android-local','.env','.venv','.gradle','node_modules','__pycache__','build','output'}
 PRIVATE_EXTENSIONS={'.jks','.keystore','.p12','.pfx','.key','.pem','.log','.tap','.pyc'}
 RULES={
@@ -29,7 +29,7 @@ FIXTURE_HOSTS={'example.com','example.net','example.org','screen.example.com','l
 
 def private_path(name):
  p=PurePosixPath(name)
- return (p.is_absolute() or '..' in p.parts or any(v in PRIVATE_COMPONENTS or v.startswith('.env.') for v in p.parts) or p.suffix.lower() in PRIVATE_EXTENSIONS or name in PRIVATE_NAMES or name.startswith(PRIVATE_PREFIXES) or name.startswith('docs/process/PROMPTS-') or (name.startswith('docs/process/') and name!='docs/process/README.md') or (name.startswith('scripts/') and re.search(r'/s\d+-(?:build-candidate[s]?|build-parents|build-device-test|prepare-source|upload-source|release-gate|freeze-candidate|final-delivery)',name)))
+ return (p.is_absolute() or '..' in p.parts or any(v in PRIVATE_COMPONENTS or v.startswith('.env.') for v in p.parts) or p.suffix.lower() in PRIVATE_EXTENSIONS or p.name=='publication-privacy.json' or p.name.endswith('-gate.json') and p.name.startswith('publication-') or name in PRIVATE_NAMES or name.startswith(PRIVATE_PREFIXES) or name.startswith('docs/process/PROMPTS-') or (name.startswith('docs/process/') and name!='docs/process/README.md') or (name.startswith('scripts/') and re.search(r'/s\d+-(?:build-candidate[s]?|build-parents|build-device-test|prepare-source|upload-source|release-gate|freeze-candidate|final-delivery)',name)))
 
 def sha(data):return hashlib.sha256(data).hexdigest()
 def binary(name,data):return b'\0' in data[:4096] or PurePosixPath(name).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.gif','.woff2','.woff','.otf','.ttf','.mp4','.webm','.apk','.zip','.jar','.pdf','.gz','.imy','.so'}
@@ -42,13 +42,16 @@ def approved_host(host,policy,name):
 
 def findings(name,data,policy,check_binary=True):
  reasons=set()
- if private_path(name):reasons.add('private-source-path')
+ if '!' not in name and private_path(name):reasons.add('private-source-path')
+ if '!' in name:
+  member=PurePosixPath(name.rsplit('!',1)[-1]);
+  if member.suffix.lower() in (PRIVATE_EXTENSIONS- {'.pyc'}) or member.name=='publication-privacy.json' or any(part in {'.env','.git','.android-local'} or part.startswith('.env.') for part in member.parts):reasons.add('private-source-path')
  for rule,rx in PATTERNS.items():
   if rx.search(data):reasons.add(rule)
  # Maintainer denylist is private; literal patterns are never in emitted receipts.
  for term in policy.get('blockedLiterals',[]):
   if not isinstance(term,str) or len(term)<3:raise ValueError('Invalid private denylist entry')
-  if term.lower().encode() in data.lower() or term.lower() in name.lower():reasons.add('maintainer-denylist')
+  if any(term.lower().encode(enc) in data.lower() for enc in ('utf-8','utf-16le','utf-16be')) or term.lower() in name.lower():reasons.add('maintainer-denylist')
  # Third-party libraries/docs also need exact approved domains; test .invalid/.example only.
  for match in list(URL.finditer(data))+list(HOST_LITERAL.finditer(data)):
   host=match.group(1).decode('ascii').lower()
@@ -96,16 +99,18 @@ def inspect_archive(path,policy):
  return count,issues
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--directory',type=Path);ap.add_argument('--apk',type=Path,action='append',default=[]);ap.add_argument('--policy',type=Path,default=None);ap.add_argument('--receipt',type=Path,required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--directory',type=Path);ap.add_argument('--apk',type=Path,action='append',default=[]);ap.add_argument('--policy',type=Path,default=None);ap.add_argument('--receipt',type=Path,required=True);ap.add_argument('--audit-only',action='store_true',help='Inventory only; never authorizes a release');a=ap.parse_args()
  if not a.directory and not a.apk:ap.error('Specify source directory or APK')
  path=a.policy or Path(os.environ.get('KAISHI_PUBLICATION_POLICY',str(Path.home()/'.config/kaishi/publication-privacy.json')))
  # A missing private policy must stop, not silently make the gate permissive.
  if not path.is_file() or path.is_symlink() or path.stat().st_mode&0o077:raise SystemExit('Private publication policy missing or must have mode 0600')
  policy=json.loads(path.read_text());count=0;issues=[]
+ inventory_complete=policy.get('infrastructureInventoryComplete') is True and bool(policy.get('blockedLiterals'))
+ if not inventory_complete and not a.audit_only:issues.append({'path':'<private-policy>','rules':['infrastructure-inventory-incomplete']})
  if a.directory:n,f=inspect_directory(a.directory,policy);count+=n;issues+=f
  for p in a.apk:n,f=inspect_archive(p,policy);count+=n;issues+=f
- receipt={'passed':not issues,'entriesScanned':count,'findings':issues,'matchedValuesIncluded':False,'policySha256':sha(path.read_bytes()),'productOrSourceReleaseAuthorized':False}
- a.receipt.parent.mkdir(parents=True,exist_ok=True);fd=os.open(a.receipt,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
+ receipt={'passed':not issues,'entriesScanned':count,'findings':issues,'matchedValuesIncluded':False,'policySha256':sha(path.read_bytes()),'infrastructureInventoryComplete':inventory_complete,'releaseGatePassed':not issues and not a.audit_only and inventory_complete,'auditOnly':a.audit_only,'productOrSourceReleaseAuthorized':False}
+ a.receipt.parent.mkdir(parents=True,exist_ok=True);fd=os.open(a.receipt,os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600)
  with os.fdopen(fd,'w') as f:json.dump(receipt,f,indent=2);f.write('\n')
  print(json.dumps({'passed':not issues,'entriesScanned':count,'findingLocations':len(issues)}));return 1 if issues else 0
 if __name__=='__main__':sys.exit(main())
