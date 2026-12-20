@@ -1,0 +1,20 @@
+.data/
+.env
+node_modules/
+artifacts/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.keystore
+*.jks
+.venv/
+media/output/
+integrations/
+
+.android-local/
+__pycache__/
+*.pyc
+
+# Never commit local publication policy or audit output.
+publication-privacy.json
+publication-*-gate.json
